@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://globalmarketapp.github.io/global-market/sitemap.xml

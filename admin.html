@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — Global Market</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+    .adm-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 16px 0; }
+    .adm-tab { appearance: none; border: 1px solid var(--hairline); background: #fff; border-radius: 999px; padding: 0 14px; min-height: 40px; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+    .adm-tab.is-active { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+    .adm-row { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--hairline); border-radius: 14px; background: #fff; margin-bottom: 10px; align-items: flex-start; }
+    .adm-thumb { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--raised); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--ink-2); text-align: center; }
+    .adm-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .adm-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .adm-title { font-size: 14px; font-weight: 600; }
+    .adm-meta { font-size: 12px; color: var(--ink-2); line-height: 18px; word-break: break-word; }
+    .adm-del { appearance: none; border: 1px solid var(--red); color: var(--red); background: #fff; border-radius: 999px; min-height: 40px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .adm-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+    .adm-stat { border: 1px solid var(--hairline); border-radius: 12px; padding: 8px 12px; font-size: 12px; color: var(--ink-2); }
+    .adm-stat b { color: var(--ink); font-size: 16px; display: block; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <h1>لوحة التحكم</h1>
+    <p class="fact">Global Market</p>
+    <p class="intro">الإعلانات، المستخدمين، البلاغات والاعتراضات. الصفحة دي لصاحب الموقع بس، والتحقق منها على السيرفر مش على الصفحة.</p>
+  </header>
+  <div id="adm-app"></div>
+  <footer class="closing"><a href="index.html">رجوع لـ Global Market</a></footer>
+</div>
+<script>
+(function () {
+    var SUPABASE_URL = 'https://lxbjwgwfywviffbhwvrj.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_4xRKsiiZRhh99CaoyuJJBw_rGWOgi8T';
+    var AUTH_KEY = 'global-market.session.v1';
+    var CATS = { mobiles: 'موبايلات وتابلت', cars: 'عربيات ومركبات', electronics: 'إلكترونيات', clothing: 'ملابس وموضة', gifts: 'هدايا', furniture: 'أثاث ومفروشات', appliances: 'أجهزة منزلية', property: 'عقارات', tools: 'عدد ومعدات', sports: 'رياضة ولياقة', kids: 'أطفال ومستلزمات بيبي', books: 'كتب', animals: 'حيوانات وطيور', services: 'خدمات', other: 'أخرى' };
+    var session = load();
+    var tab = 'listings';
+    var host = document.getElementById('adm-app');
+
+    function load() {
+        try { var raw = localStorage.getItem(AUTH_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+    function save(s) {
+        session = s;
+        try { if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_KEY); } catch (e) {}
+    }
+    function headers(extra) {
+        var token = session && session.access_token ? session.access_token : SUPABASE_KEY;
+        var base = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token };
+        for (var k in (extra || {})) base[k] = extra[k];
+        return base;
+    }
+    function authCall(path, body) {
+        return fetch(SUPABASE_URL + path, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+            .then(function (r) { return r.json().then(function (p) { if (!r.ok) throw new Error(p.msg || p.message || p.error_description || 'خطأ'); return p; }); });
+    }
+    function sessionFrom(p) {
+        if (!p || !p.access_token) return null;
+        return { access_token: p.access_token, refresh_token: p.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (p.expires_in || 3600), email: p.user && p.user.email, user_id: p.user && p.user.id };
+    }
+    function ensure() {
+        if (!session) return Promise.resolve(null);
+        if (session.expires_at - 60 > Math.floor(Date.now() / 1000)) return Promise.resolve(session);
+        return authCall('/auth/v1/token?grant_type=refresh_token', { refresh_token: session.refresh_token })
+            .then(function (p) { save(sessionFrom(p)); return session; })
+            .catch(function () { save(null); return null; });
+    }
+    function rpc(name, body) {
+        return ensure().then(function () {
+            return fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, { method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(body || {}) });
+        }).then(function (r) { return r.json().then(function (p) { if (!r.ok) throw new Error(p.message || 'غير مسموح'); return p; }); });
+    }
+    function fmt(iso) {
+        if (!iso) return '—';
+        var d = new Date(iso);
+        return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+    }
+    function errText(error) {
+        var raw = (error && error.message) || '';
+        if (raw.toLowerCase().indexOf('not allowed') !== -1) return 'مش مسموح.';
+        if (raw.toLowerCase().indexOf('failed to fetch') !== -1) return 'في مشكلة في الاتصال. جرّب تاني.';
+        return raw || 'حصل خطأ.';
+    }
+
+    function friendlyAuthError(error) {
+        var raw = (error && error.message) || '';
+        var low = raw.toLowerCase();
+        if (low.indexOf('invalid login credentials') !== -1) {
+            return 'الإيميل أو كلمة السر غير صحيحة، أو الحساب لسه مش موجود. لو معندكش حساب، اعمل حساب جديد من الموقع الأول من اللينك اللي فوق.';
+        }
+        if (low.indexOf('email not confirmed') !== -1) {
+            return 'لازم تأكد بريدك الأول من الرسالة اللي وصلك، وبعدين سجّل دخول.';
+        }
+        if (low.indexOf('for security purposes') !== -1 || low.indexOf('only request this after') !== -1) {
+            return 'استنى دقيقة كده وبعدين اضغط تاني.';
+        }
+        if (low.indexOf('token has expired') !== -1 || (low.indexOf('invalid') !== -1 && low.indexOf('token') !== -1)) {
+            return 'الكود مش صح أو انتهت صلاحيته. اضغط «ادخل بلينك على الإيميل» تاني وخد الكود الجديد.';
+        }
+        if (low.indexOf('failed to fetch') !== -1 || low.indexOf('network') !== -1) {
+            return 'في مشكلة في الاتصال. جرّب تاني.';
+        }
+        return raw || 'تعذّر تسجيل الدخول';
+    }
+
+    function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+    function renderSignIn() {
+        host.textContent = '';
+        var wrap = el('div', 'form');
+        wrap.appendChild(el('h2', 'group-title', 'تسجيل الدخول'));
+        wrap.appendChild(el('p', 'note', 'اللوحة دي بتفتح لحساب صاحب الموقع بس. سجّل دخول بنفس البريد وكلمة السر اللي عملت بيهم حسابك على الموقع.'));
+        var need = el('p', 'note');
+        need.appendChild(document.createTextNode('معندكش حساب لسه؟ '));
+        var goSignup = document.createElement('a');
+        goSignup.href = 'index.html#signup';
+        goSignup.textContent = 'اعمل حساب جديد من الموقع الأول';
+        goSignup.className = 'link-btn';
+        need.appendChild(goSignup);
+        need.appendChild(document.createTextNode('، وبعدين ارجع هنا وسجّل دخول بنفس البريد.'));
+        wrap.appendChild(need);
+        var email = el('input', 'input'); email.type = 'email'; email.placeholder = 'بريدك الإلكتروني'; email.value = '';
+        var pass = el('input', 'input'); pass.type = 'password'; pass.placeholder = 'كلمة السر';
+        var btn = el('button', 'btn btn-primary', 'تسجيل الدخول'); btn.type = 'button';
+        var msg = el('p', 'note', '');
+        btn.addEventListener('click', function () {
+            btn.disabled = true; msg.textContent = 'بنسجّل الدخول…';
+            authCall('/auth/v1/token?grant_type=password', { email: email.value.trim(), password: pass.value })
+                .then(function (p) { var s = sessionFrom(p); if (!s) throw new Error('تعذّر تسجيل الدخول'); save(s); render(); })
+                .catch(function (e) { btn.disabled = false; msg.textContent = friendlyAuthError(e); });
+        });
+        var codeEmail = '';
+        var codeWrap = el('div', 'code-box');
+        codeWrap.hidden = true;
+        codeWrap.appendChild(el('p', 'note', 'لو الرسالة فيها كود ٦ أرقام، اكتبه هنا وهتدخل على طول:'));
+        var codeInput = el('input', 'input');
+        codeInput.type = 'text';
+        codeInput.setAttribute('inputmode', 'numeric');
+        codeInput.setAttribute('autocomplete', 'one-time-code');
+        codeInput.setAttribute('maxlength', '6');
+        codeInput.placeholder = 'الكود: ٦ أرقام';
+        var codeBtn = el('button', 'btn btn-primary', 'ادخل بالكود'); codeBtn.type = 'button';
+        codeWrap.appendChild(codeInput);
+        codeWrap.appendChild(codeBtn);
+
+        var magic = el('button', 'btn btn-ghost', 'ادخل بلينك على الإيميل'); magic.type = 'button';
+        magic.addEventListener('click', function () {
+            var address = email.value.trim();
+            if (address.indexOf('@') === -1) { show('اكتب بريدك الإلكتروني فوق الأول، وبعدين اضغط «ادخل بلينك على الإيميل».'); return; }
+            magic.disabled = true;
+            show('بنبعت اللينك…');
+            authCall('/auth/v1/otp', { email: address, create_user: false })
+                .then(function () {
+                    codeEmail = address;
+                    codeWrap.hidden = false;
+                    show('بعتنالك لينك دخول على ' + address + '. افتح البريد (وكمان مجلد السبام): اضغط اللينك، أو اكتب الكود اللي في الرسالة تحت.');
+                })
+                .catch(function (e) { magic.disabled = false; show(friendlyAuthError(e)); });
+        });
+        codeBtn.addEventListener('click', function () {
+            var token = codeInput.value.replace(/[^0-9]/g, '');
+            if (!codeEmail) { show('اضغط «ادخل بلينك على الإيميل» الأول عشان نبعتلك الكود.'); return; }
+            if (token.length < 6) { show('اكتب الكود اللي في الرسالة (٦ أرقام).'); return; }
+            codeBtn.disabled = true;
+            show('بنتحقق من الكود…');
+            authCall('/auth/v1/verify', { type: 'email', email: codeEmail, token: token })
+                .then(function (p) { var s2 = sessionFrom(p); if (!s2) throw new Error('الكود مش صح أو انتهت صلاحيته.'); save(s2); render(); })
+                .catch(function (e) { codeBtn.disabled = false; show(friendlyAuthError(e)); });
+        });
+        var forgot = el('button', 'link-btn', 'نسيت كلمة السر؟'); forgot.type = 'button';
+        var show = function (text) { msg.textContent = text; try { msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} };
+        forgot.addEventListener('click', function () {
+            var address = email.value.trim();
+            if (address.indexOf('@') === -1) { show('اكتب بريدك الإلكتروني فوق الأول، وبعدين اضغط «نسيت كلمة السر؟».'); return; }
+            forgot.disabled = true;
+            show('بنبعت لينك تغيير كلمة السر…');
+            authCall('/auth/v1/recover', { email: address })
+                .then(function () { show('بعتنالك لينك على ' + address + ' تغيّر منه كلمة السر. افتح البريد (وكمان مجلد السبام) واضغط اللينك، وهتلاقي شاشة تكتب فيها كلمة سر جديدة.'); })
+                .catch(function (e) { forgot.disabled = false; show(friendlyAuthError(e)); });
+        });
+        wrap.appendChild(email); wrap.appendChild(pass); wrap.appendChild(btn); wrap.appendChild(magic); wrap.appendChild(codeWrap); wrap.appendChild(forgot); wrap.appendChild(msg);
+        host.appendChild(wrap);
+    }
+
+    function renderDenied() {
+        host.textContent = '';
+        var wrap = el('div', 'form');
+        wrap.appendChild(el('h2', 'group-title', 'الحساب ده مش صاحب الموقع'));
+        wrap.appendChild(el('p', 'note', 'انت مسجّل دخول بـ ' + (session && session.email ? session.email : 'حساب') + '، بس اللوحة دي بتفتح لبريد صاحب الموقع بس.'));
+        var out = el('button', 'btn btn-ghost', 'تسجيل خروج'); out.type = 'button';
+        out.addEventListener('click', function () { save(null); render(); });
+        wrap.appendChild(out);
+        host.appendChild(wrap);
+    }
+
+    function renderAdmin(stats) {
+        host.textContent = '';
+        var bar = el('div', 'authbar');
+        bar.appendChild(el('span', null, 'مسجّل دخول: ' + (session.email || '')));
+        var out = el('button', 'link-btn', 'تسجيل خروج'); out.type = 'button';
+        out.addEventListener('click', function () { save(null); render(); });
+        bar.appendChild(out);
+        host.appendChild(bar);
+
+        var s = el('div', 'adm-stats');
+        [['الإعلانات', stats.listings], ['مخفية', stats.hidden], ['بلاغات', stats.reports], ['اعتراضات', stats.appeals], ['مستخدمين', stats.users]].forEach(function (pair) {
+            var box = el('div', 'adm-stat'); box.appendChild(el('b', null, String(pair[1]))); box.appendChild(document.createTextNode(pair[0])); s.appendChild(box);
+        });
+        host.appendChild(s);
+
+        var tabs = el('div', 'adm-tabs');
+        [['listings', 'الإعلانات'], ['users', 'المستخدمين'], ['reports', 'البلاغات'], ['appeals', 'الاعتراضات']].forEach(function (pair) {
+            var b = el('button', 'adm-tab' + (tab === pair[0] ? ' is-active' : ''), pair[1]); b.type = 'button';
+            b.addEventListener('click', function () { tab = pair[0]; render(); });
+            tabs.appendChild(b);
+        });
+        host.appendChild(tabs);
+
+        var list = el('div', '');
+        host.appendChild(list);
+
+        if (tab === 'listings') {
+            rpc('admin_listings').then(function (rows) {
+                if (!rows.length) { list.appendChild(el('p', 'note', 'مفيش إعلانات.')); return; }
+                rows.forEach(function (row) { list.appendChild(listingRow(row)); });
+            }).catch(function (e) { list.appendChild(el('p', 'note', errText(e))); });
+        } else if (tab === 'users') {
+            rpc('admin_users').then(function (rows) {
+                if (!rows.length) { list.appendChild(el('p', 'note', 'مفيش مستخدمين.')); return; }
+                rows.forEach(function (row) {
+                    var box = el('div', 'adm-row');
+                    var body = el('div', 'adm-body');
+                    body.appendChild(el('div', 'adm-title', row.email));
+                    body.appendChild(el('div', 'adm-meta', 'انضم: ' + fmt(row.created_at) + ' · آخر دخول: ' + fmt(row.last_sign_in_at)));
+                    box.appendChild(body);
+                    list.appendChild(box);
+                });
+            }).catch(function (e) { list.appendChild(el('p', 'note', errText(e))); });
+        } else if (tab === 'reports') {
+            rpc('admin_reports').then(function (rows) {
+                if (!rows.length) { list.appendChild(el('p', 'note', 'مفيش بلاغات.')); return; }
+                rows.forEach(function (row) {
+                    var box = el('div', 'adm-row');
+                    var body = el('div', 'adm-body');
+                    body.appendChild(el('div', 'adm-title', row.listing_title || 'إعلان محذوف'));
+                    body.appendChild(el('div', 'adm-meta', 'السبب: ' + (row.reason || '—')));
+                    body.appendChild(el('div', 'adm-meta', 'البايع: ' + (row.seller_email || '—') + ' · ' + fmt(row.created_at)));
+                    box.appendChild(body);
+                    if (row.listing_id) {
+                        var del = el('button', 'adm-del', 'احذف الإعلان'); del.type = 'button';
+                        del.addEventListener('click', function () { removeListing(row.listing_id, del); });
+                        box.appendChild(del);
+                    }
+                    list.appendChild(box);
+                });
+            }).catch(function (e) { list.appendChild(el('p', 'note', errText(e))); });
+        } else {
+            rpc('admin_appeals').then(function (rows) {
+                if (!rows.length) { list.appendChild(el('p', 'note', 'مفيش اعتراضات.')); return; }
+                rows.forEach(function (row) {
+                    var box = el('div', 'adm-row');
+                    var body = el('div', 'adm-body');
+                    body.appendChild(el('div', 'adm-title', row.listing_ref || 'بدون مرجع'));
+                    body.appendChild(el('div', 'adm-meta', row.message));
+                    body.appendChild(el('div', 'adm-meta', (row.contact ? 'تواصل: ' + row.contact + ' · ' : '') + fmt(row.created_at)));
+                    box.appendChild(body);
+                    list.appendChild(box);
+                });
+            }).catch(function (e) { list.appendChild(el('p', 'note', errText(e))); });
+        }
+
+        host.appendChild(passwordCard());
+    }
+
+    function passwordCard() {
+        var card = el('div', 'form adm-pw');
+        card.appendChild(el('h2', 'group-title', 'تغيير كلمة السر'));
+        card.appendChild(el('p', 'note', 'من هنا تغيّر كلمة سر حسابك في أي وقت. ٦ حروف على الأقل.'));
+        var one = el('input', 'input'); one.type = 'password'; one.placeholder = 'كلمة السر الجديدة'; one.autocomplete = 'new-password';
+        var two = el('input', 'input'); two.type = 'password'; two.placeholder = 'اكتبها تاني'; two.autocomplete = 'new-password';
+        var btn = el('button', 'btn btn-primary', 'احفظ كلمة السر'); btn.type = 'button';
+        var msg = el('p', 'note', '');
+        var say = function (text) { msg.textContent = text; try { msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} };
+        btn.addEventListener('click', function () {
+            if (one.value.length < 6) { say('كلمة السر لازم ٦ حروف على الأقل.'); return; }
+            if (one.value !== two.value) { say('الكلمتين مش زي بعض. اكتبهم تاني.'); return; }
+            btn.disabled = true;
+            say('بنحفظ…');
+            fetch(SUPABASE_URL + '/auth/v1/user', {
+                method: 'PUT',
+                headers: headers({ 'Content-Type': 'application/json' }),
+                body: JSON.stringify({ password: one.value })
+            }).then(function (r) {
+                return r.json().then(function (p) { if (!r.ok) throw new Error(p.msg || p.message || 'تعذّر الحفظ.'); return p; });
+            }).then(function () {
+                btn.disabled = false; one.value = ''; two.value = '';
+                say('تم. كلمة السر اتغيرت، ودي اللي هتستخدمها من دلوقتي.');
+            }).catch(function (e) { btn.disabled = false; say(friendlyAuthError(e)); });
+        });
+        card.appendChild(one); card.appendChild(two); card.appendChild(btn); card.appendChild(msg);
+        return card;
+    }
+
+    function listingRow(row) {
+        var box = el('div', 'adm-row');
+        var thumb = el('div', 'adm-thumb');
+        if (row.photo_url) { var img = el('img'); img.src = row.photo_url; img.alt = row.title; thumb.appendChild(img); }
+        else thumb.textContent = 'بدون صورة';
+        var body = el('div', 'adm-body');
+        body.appendChild(el('div', 'adm-title', row.title));
+        body.appendChild(el('div', 'adm-meta', (CATS[row.category] || row.category) + ' · ' + row.city + ' · ' + row.country));
+        body.appendChild(el('div', 'adm-meta', (row.price || 'السعر على السؤال') + ' · ' + fmt(row.created_at) + (row.hidden ? ' · مخفي' : '') + (row.report_count ? ' · بلاغات: ' + row.report_count : '')));
+        body.appendChild(el('div', 'adm-meta', 'البايع: ' + (row.seller_email || '—') + ' · ' + (row.phone || 'بدون رقم')));
+        var del = el('button', 'adm-del', 'احذف'); del.type = 'button';
+        del.addEventListener('click', function () { removeListing(row.id, del, box); });
+        box.appendChild(thumb); box.appendChild(body); box.appendChild(del);
+        return box;
+    }
+
+    function removeListing(id, btn, rowEl) {
+        if (!window.confirm('تحذف الإعلان ده نهائيًا؟')) return;
+        btn.disabled = true;
+        ensure().then(function () {
+            return fetch(SUPABASE_URL + '/rest/v1/listings?id=eq.' + id, { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
+        }).then(function (r) {
+            if (!r.ok) throw new Error('فشل الحذف');
+            if (rowEl && rowEl.parentNode) rowEl.parentNode.removeChild(rowEl);
+            else render();
+        }).catch(function () { btn.disabled = false; window.alert('معرفناش نحذف. جرّب تاني.'); });
+    }
+
+    function render() {
+        if (!session) { renderSignIn(); return; }
+        host.textContent = '';
+        host.appendChild(el('p', 'note', 'بنتحقق من صلاحيتك…'));
+        ensure().then(function (s) {
+            if (!s) { renderSignIn(); return; }
+            return rpc('is_admin').then(function (ok) {
+                if (ok !== true) { renderDenied(); return; }
+                return Promise.all([
+                    rpc('admin_listings'),
+                    rpc('admin_users'),
+                    rpc('admin_reports'),
+                    rpc('admin_appeals')
+                ]).then(function (res) {
+                    renderAdmin({ listings: res[0].length, hidden: res[0].filter(function (r) { return r.hidden; }).length, reports: res[2].length, appeals: res[3].length, users: res[1].length });
+                });
+            });
+        }).catch(function () {
+            host.textContent = '';
+            host.appendChild(el('p', 'note', 'معرفناش نحمّل البيانات. جرّب تحديث الصفحة.'));
+        });
+    }
+
+    render();
+})();
+</script>
+</body>
+</html>
