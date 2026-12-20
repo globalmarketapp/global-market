@@ -168,3 +168,10 @@ body {
 }
 
 .later { margin: 10px 0 0; font-size: 12px; color: var(--ink-2); opacity: .85; }
+
+.lang-switch { display: flex; gap: 6px; justify-content: flex-start; margin: 8px 0 0; }
+.lang-btn { appearance: none; border: 1px solid var(--hairline); background: #fff; color: var(--ink-2);
+    font: inherit; font-size: 12px; line-height: 1; padding: 7px 10px; min-height: 32px; border-radius: 999px; cursor: pointer; }
+.lang-btn.is-active { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+html[dir="ltr"] .head, html[dir="ltr"] .authbar, html[dir="ltr"] .form, html[dir="ltr"] .detail, html[dir="ltr"] .empty { text-align: left; }
+html[lang="zh-Hans"] body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
