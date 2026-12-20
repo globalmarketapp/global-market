@@ -771,12 +771,12 @@
             Array.prototype.forEach.call(document.querySelectorAll('[' + attr + ']'), function (node) {
                 var raw = node.getAttribute(attr);
                 if (!raw) return;
-                var key = 'gm-' + attr;
-                if (node.dataset[key] == null) {
+                if (!node.__gmAttr) node.__gmAttr = {};
+                if (node.__gmAttr[attr] == null) {
                     if (!/[\u0600-\u06FF]/.test(raw)) return;
-                    node.dataset[key] = raw;
+                    node.__gmAttr[attr] = raw;
                 }
-                node.setAttribute(attr, t(node.dataset[key]));
+                node.setAttribute(attr, t(node.__gmAttr[attr]));
             });
         });
     }
