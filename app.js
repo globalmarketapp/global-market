@@ -219,7 +219,7 @@
     }
 
     function requestMagicLink(address) {
-        return authCall('/auth/v1/otp', { email: address, create_user: false });
+        return authCall('/auth/v1/otp?redirect_to=' + encodeURIComponent(siteRoot()), { email: address, create_user: false });
     }
 
     function goAdminIfOwner() {
@@ -233,8 +233,12 @@
         }).catch(function () {});
     }
 
+    function siteRoot() {
+        try { return location.origin + location.pathname.replace(/[^/]*$/, ''); } catch (e) { return 'https://globalmarketapp.github.io/global-market/'; }
+    }
+
     function requestRecovery(address) {
-        return authCall('/auth/v1/recover', { email: address });
+        return authCall('/auth/v1/recover?redirect_to=' + encodeURIComponent(siteRoot()), { email: address });
     }
 
     function resendConfirmation(address) {

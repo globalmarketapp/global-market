@@ -108,6 +108,10 @@
         return raw || 'تعذّر تسجيل الدخول';
     }
 
+    function siteRoot() {
+        try { return location.origin + location.pathname.replace(/[^/]*$/, ''); } catch (e) { return 'https://globalmarketapp.github.io/global-market/'; }
+    }
+
     function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
     function renderSignIn() {
@@ -154,7 +158,7 @@
             if (address.indexOf('@') === -1) { show('اكتب بريدك الإلكتروني فوق الأول، وبعدين اضغط «ادخل بلينك على الإيميل».'); return; }
             magic.disabled = true;
             show('بنبعت اللينك…');
-            authCall('/auth/v1/otp', { email: address, create_user: false })
+            authCall('/auth/v1/otp?redirect_to=' + encodeURIComponent(siteRoot()), { email: address, create_user: false })
                 .then(function () {
                     codeEmail = address;
                     codeWrap.hidden = false;
@@ -179,7 +183,7 @@
             if (address.indexOf('@') === -1) { show('اكتب بريدك الإلكتروني فوق الأول، وبعدين اضغط «نسيت كلمة السر؟».'); return; }
             forgot.disabled = true;
             show('بنبعت لينك تغيير كلمة السر…');
-            authCall('/auth/v1/recover', { email: address })
+            authCall('/auth/v1/recover?redirect_to=' + encodeURIComponent(siteRoot()), { email: address })
                 .then(function () { show('بعتنالك لينك على ' + address + ' تغيّر منه كلمة السر. افتح البريد (وكمان مجلد السبام) واضغط اللينك، وهتلاقي شاشة تكتب فيها كلمة سر جديدة.'); })
                 .catch(function (e) { forgot.disabled = false; show(friendlyAuthError(e)); });
         });
