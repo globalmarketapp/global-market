@@ -3046,6 +3046,22 @@
 "bn": "চুক্তি ও পেমেন্ট সরাসরি ক্রেতা ও বিক্রেতার মধ্যে হয়। কারও কাছ থেকে কোনো কমিশন নেই।",
 "tl": "Ang usapan at bayad ay direkta sa pagitan ng bumibili at nagbebenta. Walang komisyon mula sa kahit kanino.",
 "id": "Kesepakatan dan pembayaran langsung antara pembeli dan penjual. Tidak ada komisi dari siapa pun."
+},
+"سوق عالمي للبيع والشراء — انشر إعلانك مجانًا": {
+"en": "A global marketplace to buy and sell — post free",
+"zh": "全球买卖市场 — 免费发布您的广告",
+"fr": "Un marché mondial pour acheter et vendre — publiez gratuitement",
+"es": "Un mercado global para comprar y vender — publica gratis",
+"de": "Ein weltweiter Marktplatz zum Kaufen und Verkaufen — Inserat kostenlos",
+"it": "Un mercato globale per comprare e vendere — pubblica gratis",
+"pt": "Um mercado global para comprar e vender — publique grátis",
+"ru": "Мировая площадка для покупки и продажи — объявление бесплатно",
+"tr": "Dünya çapında bir pazar — ilan vermek ücretsiz",
+"hi": "दुनिया भर का बाज़ार — खरीदें और बेचें, विज्ञापन मुफ़्त",
+"ur": "دنیا بھر کا بازار — خریدیں اور بیچیں، اشتہار مفت",
+"bn": "বিশ্বজুড়ে বাজার — কিনুন ও বিক্রি করুন, বিজ্ঞাপন ফ্রি",
+"tl": "Pandaigdigang pamilihan — bumili at magbenta, libre ang pag-post",
+"id": "Pasar global untuk jual beli — pasang iklan gratis"
 }
 };
     var META = {
@@ -3245,6 +3261,12 @@
         picker.addEventListener('change', function () {
             var code = picker.value;
             if (code === LANG) return;
+            var alt = '';
+            try {
+                if (code === 'en') alt = document.body.getAttribute('data-gm-en') || '';
+                if (code === 'ar') alt = document.body.getAttribute('data-gm-ar') || '';
+            } catch (e) {}
+            if (alt) { window.location.href = alt; return; }
             LANG = code;
             try { window.localStorage.setItem(LANG_KEY, code); } catch (e) {}
             applyLang();
@@ -3421,10 +3443,17 @@
         'Turkey,Turkmenistan,Tuvalu,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,' +
         'Uzbekistan,Vanuatu,Vatican City,Venezuela,Vietnam,Yemen,Zambia,Zimbabwe').split(',');
 
+    var BOOT_CAT = (function () {
+        try {
+            var c = document.body.getAttribute('data-gm-cat') || '';
+            return /^[a-z]+$/.test(c) ? c : 'all';
+        } catch (e) { return 'all'; }
+    })();
+
     var state = {
         view: 'browse',
         query: '',
-        cat: 'all',
+        cat: BOOT_CAT,
         country: 'all',
         detailId: null,
         listings: [],
@@ -3439,7 +3468,13 @@
         form: { category: '', country: '', photo: null }
     };
 
-    LANG = readLang();
+    var PAGE_LANG = (function () {
+        try {
+            var l = document.body.getAttribute('data-gm-lang') || '';
+            return LANGS.indexOf(l) !== -1 ? l : '';
+        } catch (e) { return ''; }
+    })();
+    LANG = PAGE_LANG || readLang();
     var hashState = false;
     try { hashState = adoptHashSession(); } catch (e) {}
     state.session = loadSession();
