@@ -3261,6 +3261,12 @@
         picker.addEventListener('change', function () {
             var code = picker.value;
             if (code === LANG) return;
+            var alt = '';
+            try {
+                if (code === 'en') alt = document.body.getAttribute('data-gm-en') || '';
+                if (code === 'ar') alt = document.body.getAttribute('data-gm-ar') || '';
+            } catch (e) {}
+            if (alt) { window.location.href = alt; return; }
             LANG = code;
             try { window.localStorage.setItem(LANG_KEY, code); } catch (e) {}
             applyLang();
@@ -3462,7 +3468,13 @@
         form: { category: '', country: '', photo: null }
     };
 
-    LANG = readLang();
+    var PAGE_LANG = (function () {
+        try {
+            var l = document.body.getAttribute('data-gm-lang') || '';
+            return LANGS.indexOf(l) !== -1 ? l : '';
+        } catch (e) { return ''; }
+    })();
+    LANG = PAGE_LANG || readLang();
     var hashState = false;
     try { hashState = adoptHashSession(); } catch (e) {}
     state.session = loadSession();
