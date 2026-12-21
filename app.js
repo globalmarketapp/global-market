@@ -3046,6 +3046,22 @@
 "bn": "চুক্তি ও পেমেন্ট সরাসরি ক্রেতা ও বিক্রেতার মধ্যে হয়। কারও কাছ থেকে কোনো কমিশন নেই।",
 "tl": "Ang usapan at bayad ay direkta sa pagitan ng bumibili at nagbebenta. Walang komisyon mula sa kahit kanino.",
 "id": "Kesepakatan dan pembayaran langsung antara pembeli dan penjual. Tidak ada komisi dari siapa pun."
+},
+"سوق ليبيا ومصر للبيع والشراء — انشر إعلانك مجانًا": {
+"en": "Buy and sell in Libya and Egypt — post your listing free",
+"zh": "利比亚和埃及买卖市场 — 免费发布您的广告",
+"fr": "Acheter et vendre en Libye et en Égypte — publiez gratuitement",
+"es": "Compra y vende en Libia y Egipto — publica gratis",
+"de": "Kaufen und verkaufen in Libyen und Ägypten — Inserat kostenlos",
+"it": "Compra e vendi in Libia ed Egitto — pubblica gratis",
+"pt": "Compre e venda na Líbia e no Egito — publique grátis",
+"ru": "Покупайте и продавайте в Ливии и Египте — объявление бесплатно",
+"tr": "Libya ve Mısır’da al ve sat — ilan vermek ücretsiz",
+"hi": "लीबिया और मिस्र में खरीदें और बेचें — विज्ञापन मुफ़्त",
+"ur": "لیبیا اور مصر میں خریدیں اور بیچیں — اشتہار مفت",
+"bn": "লিবিয়া ও মিশরে কিনুন ও বিক্রি করুন — বিজ্ঞাপন ফ্রি",
+"tl": "Bumili at magbenta sa Libya at Egypt — libre ang pag-post",
+"id": "Jual beli di Libya dan Mesir — pasang iklan gratis"
 }
 };
     var META = {
@@ -3421,10 +3437,17 @@
         'Turkey,Turkmenistan,Tuvalu,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,' +
         'Uzbekistan,Vanuatu,Vatican City,Venezuela,Vietnam,Yemen,Zambia,Zimbabwe').split(',');
 
+    var BOOT_CAT = (function () {
+        try {
+            var c = document.body.getAttribute('data-gm-cat') || '';
+            return /^[a-z]+$/.test(c) ? c : 'all';
+        } catch (e) { return 'all'; }
+    })();
+
     var state = {
         view: 'browse',
         query: '',
-        cat: 'all',
+        cat: BOOT_CAT,
         country: 'all',
         detailId: null,
         listings: [],

@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://globalmarketapp.github.io/global-market/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://globalmarketapp.github.io/global-market/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-mobiles.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-cars.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-electronics.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-clothing.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-gifts.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-furniture.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-appliances.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-property.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-tools.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-sports.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-kids.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-books.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-animals.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/c-services.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/policy.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/admin.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>

@@ -189,3 +189,11 @@ html[lang="zh-Hans"] body { font-family: -apple-system, "PingFang SC", "Hiragino
 .sample-note { grid-column: 1 / -1; margin: 0 0 4px; font-size: 12px; color: var(--ink-2); background: #f6f4ef;
     border: 1px solid var(--hairline); border-radius: 12px; padding: 10px 12px; }
 .detail-badge { align-self: flex-start; background: #111; color: #fff; font-size: 11px; padding: 5px 9px; border-radius: 999px; margin: 0; }
+
+.brand { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.head-h1 { margin: 4px 0 0; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--ink-2); }
+.seo-cats { margin: 22px 0 0; border-top: 1px solid var(--hairline); padding-top: 14px; }
+.seo-cats h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.seo-cats ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.seo-cats a { color: var(--ink-2); text-decoration: none; font-size: 13px; }
+.seo-cats a:hover { color: var(--ink); text-decoration: underline; }
