@@ -3062,6 +3062,38 @@
 "bn": "বিশ্বজুড়ে বাজার — কিনুন ও বিক্রি করুন, বিজ্ঞাপন ফ্রি",
 "tl": "Pandaigdigang pamilihan — bumili at magbenta, libre ang pag-post",
 "id": "Pasar global untuk jual beli — pasang iklan gratis"
+},
+"مميز": {
+"en": "Featured",
+"zh": "精选",
+"fr": "À la une",
+"es": "Destacado",
+"de": "Hervorgehoben",
+"it": "In evidenza",
+"pt": "Destaque",
+"ru": "Выделено",
+"tr": "Öne çıkan",
+"hi": "विशेष",
+"ur": "نمایاں",
+"bn": "বিশেষ",
+"tl": "Naka-feature",
+"id": "Unggulan"
+},
+"مميز لحد ": {
+"en": "Featured until ",
+"zh": "精选至 ",
+"fr": "À la une jusqu'au ",
+"es": "Destacado hasta ",
+"de": "Hervorgehoben bis ",
+"it": "In evidenza fino al ",
+"pt": "Destaque até ",
+"ru": "Выделено до ",
+"tr": "Öne çıkan, bitiş: ",
+"hi": "विशेष, ",
+"ur": "نمایاں، ",
+"bn": "বিশেষ, ",
+"tl": "Naka-feature hanggang ",
+"id": "Unggulan hingga "
 }
 };
     var META = {
@@ -3694,7 +3726,8 @@
                         userId: row.user_id || '',
                         showPhone: !!row.show_phone,
                         reports: row.report_count || 0,
-                        createdAt: new Date(row.created_at).getTime()
+                        createdAt: new Date(row.created_at).getTime(),
+                        featuredUntil: row.featured_until ? new Date(row.featured_until).getTime() : 0
                     };
                 });
                 state.loading = false;
@@ -3814,6 +3847,18 @@
             badge.className = 'card-badge';
             badge.textContent = t('إعلان تجريبي');
             card.appendChild(badge);
+        } else if (isFeatured(listing)) {
+            var fbadge = document.createElement('span');
+            fbadge.className = 'card-badge card-featured';
+            fbadge.textContent = t('مميز');
+            card.appendChild(fbadge);
+            if (listing.featuredUntil - Date.now() < 2 * 86400000) {
+                var left = document.createElement('span');
+                left.className = 'card-featured-left';
+                var d = new Date(listing.featuredUntil);
+                left.textContent = t('مميز لحد ') + d.getDate() + '/' + (d.getMonth() + 1);
+                card.appendChild(left);
+            }
         }
         return card;
     }
@@ -3857,9 +3902,21 @@
         });
     }
 
+    function isFeatured(listing) {
+        return !listing.sample && listing.featuredUntil > Date.now();
+    }
+
+    function featuredFirst(rows) {
+        return rows.slice().sort(function (a, b) {
+            var fa = isFeatured(a) ? 1 : 0, fb = isFeatured(b) ? 1 : 0;
+            if (fa !== fb) return fb - fa;
+            return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+    }
+
     function filtered() {
         var q = state.query.trim().toLowerCase();
-        return state.listings.filter(function (listing) {
+        return featuredFirst(state.listings.filter(function (listing) {
             if (state.cat !== 'all' && listing.category !== state.cat) return false;
             if (state.country !== 'all' && listing.country !== state.country) return false;
             if (q) {
@@ -3867,7 +3924,7 @@
                 if (hay.indexOf(q) === -1) return false;
             }
             return true;
-        });
+        }));
     }
 
     function renderBrowse() {
@@ -3982,6 +4039,11 @@
             detailBadge.className = 'detail-badge';
             detailBadge.textContent = t('إعلان تجريبي');
             wrap.appendChild(detailBadge);
+        } else if (isFeatured(listing)) {
+            var fDetailBadge = document.createElement('p');
+            fDetailBadge.className = 'detail-badge detail-featured';
+            fDetailBadge.textContent = t('مميز');
+            wrap.appendChild(fDetailBadge);
         }
 
         var title = document.createElement('h2');

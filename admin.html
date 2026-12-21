@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>لوحة التحكم — Global Market</title>
-<link rel="stylesheet" href="styles.css?v=20261221b">
+<link rel="stylesheet" href="styles.css?v=20261221g">
 <style>
     .adm-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 16px 0; }
     .adm-tab { appearance: none; border: 1px solid var(--hairline); background: #fff; border-radius: 999px; padding: 0 14px; min-height: 40px; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
@@ -40,6 +40,7 @@
     var CATS = { mobiles: 'موبايلات وتابلت', cars: 'عربيات ومركبات', electronics: 'إلكترونيات', clothing: 'ملابس وموضة', gifts: 'هدايا', furniture: 'أثاث ومفروشات', appliances: 'أجهزة منزلية', property: 'عقارات', tools: 'عدد ومعدات', sports: 'رياضة ولياقة', kids: 'أطفال ومستلزمات بيبي', books: 'كتب', animals: 'حيوانات وطيور', services: 'خدمات', other: 'أخرى' };
     var session = load();
     var tab = 'listings';
+    var featuredMap = {};
     var host = document.getElementById('adm-app');
 
     function load() {
@@ -229,7 +230,19 @@
         host.appendChild(list);
 
         if (tab === 'listings') {
-            rpc('admin_listings').then(function (rows) {
+            rpc('admin_featured').then(function (frows) {
+                featuredMap = {};
+                (frows || []).forEach(function (r) { featuredMap[r.id] = r.featured_until ? new Date(r.featured_until).getTime() : 0; });
+                var now = Date.now();
+                var live = (frows || []).filter(function (r) { return r.featured_until && new Date(r.featured_until).getTime() > now; });
+                var note = el('div', 'adm-feat-note');
+                note.appendChild(el('p', 'note', 'الإعلان المميز يظهر فوق باقي الإعلانات في قسمه وفي الصفحة الرئيسية، وبينتهي لوحده في الميعاد اللي تحدده.'));
+                note.appendChild(el('p', 'note', 'مجاني أول 30 يوم: مفيش دفع ولا كارت ولا أي خانة فلوس. الدفع للمساحات المميزة ممكن نضيفه بعدين وهنعلنه بوضوح قبل ما يبدأ.'));
+                var liveText = live.length ? live.map(function (r) { return fmt(r.featured_until); }).join(' · ') : 'مفيش';
+                note.appendChild(el('p', 'note', 'مميزين دلوقتي (' + live.length + '): ' + liveText));
+                list.appendChild(note);
+                return rpc('admin_listings');
+            }).then(function (rows) {
                 if (!rows.length) { list.appendChild(el('p', 'note', 'مفيش إعلانات.')); return; }
                 rows.forEach(function (row) { list.appendChild(listingRow(row)); });
             }).catch(function (e) { list.appendChild(el('p', 'note', errText(e))); });
@@ -320,6 +333,24 @@
         body.appendChild(el('div', 'adm-meta', (CATS[row.category] || row.category) + ' · ' + row.city + ' · ' + row.country));
         body.appendChild(el('div', 'adm-meta', (row.price || 'السعر على السؤال') + ' · ' + fmt(row.created_at) + (row.hidden ? ' · مخفي' : '') + (row.report_count ? ' · بلاغات: ' + row.report_count : '')));
         body.appendChild(el('div', 'adm-meta', 'البايع: ' + (row.seller_email || '—') + ' · ' + (row.phone || 'بدون رقم')));
+        var feat = el('div', 'adm-feat');
+        var until = featuredMap[row.id] || 0;
+        var live = until > Date.now();
+        feat.appendChild(el('span', live ? 'adm-meta adm-feat-on' : 'adm-meta', live ? ('مميز لحد ' + fmt(new Date(until).toISOString())) : 'مش مميز'));
+        var days = el('input'); days.type = 'number'; days.min = '1'; days.max = '90'; days.value = '7'; days.title = 'عدد الأيام';
+        var setBtn = el('button', 'adm-tab', live ? 'غيّر المدة' : 'ثبّت كمميز'); setBtn.type = 'button';
+        var clearBtn = el('button', 'adm-del', 'شيل التمييز'); clearBtn.type = 'button'; clearBtn.hidden = !live;
+        var run = function (n) {
+            setBtn.disabled = true; clearBtn.disabled = true;
+            rpc('admin_set_featured', { p_id: row.id, p_days: n }).then(function () {
+                if (n > 0) featuredMap[row.id] = Date.now() + n * 86400000; else featuredMap[row.id] = 0;
+                render();
+            }).catch(function (e) { setBtn.disabled = false; clearBtn.disabled = false; window.alert(errText(e)); });
+        };
+        setBtn.addEventListener('click', function () { var n = parseInt(days.value, 10); if (!n || n < 1) { window.alert('اكتب عدد أيام صحيح.'); return; } run(n); });
+        clearBtn.addEventListener('click', function () { run(0); });
+        feat.appendChild(days); feat.appendChild(setBtn); feat.appendChild(clearBtn);
+        body.appendChild(feat);
         var del = el('button', 'adm-del', 'احذف'); del.type = 'button';
         del.addEventListener('click', function () { removeListing(row.id, del, box); });
         box.appendChild(thumb); box.appendChild(body); box.appendChild(del);
