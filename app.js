@@ -3047,21 +3047,21 @@
 "tl": "Ang usapan at bayad ay direkta sa pagitan ng bumibili at nagbebenta. Walang komisyon mula sa kahit kanino.",
 "id": "Kesepakatan dan pembayaran langsung antara pembeli dan penjual. Tidak ada komisi dari siapa pun."
 },
-"سوق ليبيا ومصر للبيع والشراء — انشر إعلانك مجانًا": {
-"en": "Buy and sell in Libya and Egypt — post your listing free",
-"zh": "利比亚和埃及买卖市场 — 免费发布您的广告",
-"fr": "Acheter et vendre en Libye et en Égypte — publiez gratuitement",
-"es": "Compra y vende en Libia y Egipto — publica gratis",
-"de": "Kaufen und verkaufen in Libyen und Ägypten — Inserat kostenlos",
-"it": "Compra e vendi in Libia ed Egitto — pubblica gratis",
-"pt": "Compre e venda na Líbia e no Egito — publique grátis",
-"ru": "Покупайте и продавайте в Ливии и Египте — объявление бесплатно",
-"tr": "Libya ve Mısır’da al ve sat — ilan vermek ücretsiz",
-"hi": "लीबिया और मिस्र में खरीदें और बेचें — विज्ञापन मुफ़्त",
-"ur": "لیبیا اور مصر میں خریدیں اور بیچیں — اشتہار مفت",
-"bn": "লিবিয়া ও মিশরে কিনুন ও বিক্রি করুন — বিজ্ঞাপন ফ্রি",
-"tl": "Bumili at magbenta sa Libya at Egypt — libre ang pag-post",
-"id": "Jual beli di Libya dan Mesir — pasang iklan gratis"
+"سوق عالمي للبيع والشراء — انشر إعلانك مجانًا": {
+"en": "A global marketplace to buy and sell — post free",
+"zh": "全球买卖市场 — 免费发布您的广告",
+"fr": "Un marché mondial pour acheter et vendre — publiez gratuitement",
+"es": "Un mercado global para comprar y vender — publica gratis",
+"de": "Ein weltweiter Marktplatz zum Kaufen und Verkaufen — Inserat kostenlos",
+"it": "Un mercato globale per comprare e vendere — pubblica gratis",
+"pt": "Um mercado global para comprar e vender — publique grátis",
+"ru": "Мировая площадка для покупки и продажи — объявление бесплатно",
+"tr": "Dünya çapında bir pazar — ilan vermek ücretsiz",
+"hi": "दुनिया भर का बाज़ार — खरीदें और बेचें, विज्ञापन मुफ़्त",
+"ur": "دنیا بھر کا بازار — خریدیں اور بیچیں، اشتہار مفت",
+"bn": "বিশ্বজুড়ে বাজার — কিনুন ও বিক্রি করুন, বিজ্ঞাপন ফ্রি",
+"tl": "Pandaigdigang pamilihan — bumili at magbenta, libre ang pag-post",
+"id": "Pasar global untuk jual beli — pasang iklan gratis"
 }
 };
     var META = {
