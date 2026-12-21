@@ -173,6 +173,14 @@ body {
 .lang-btn { appearance: none; border: 1px solid var(--hairline); background: #fff; color: var(--ink-2);
     font: inherit; font-size: 12px; line-height: 1; padding: 7px 10px; min-height: 32px; border-radius: 999px; cursor: pointer; }
 .lang-btn.is-active { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.lang-select { appearance: none; -webkit-appearance: none; max-width: 190px; min-height: 40px;
+    border: 1px solid var(--hairline); border-radius: 999px; background: #fff; color: var(--ink);
+    font: inherit; font-size: 13px; padding: 8px 30px 8px 12px; cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat; background-position: right 11px center; }
+html[dir="rtl"] .lang-select { padding: 8px 12px 8px 30px; background-position: left 11px center; }
+html[lang="ur"] body { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", -apple-system, "Segoe UI", system-ui, sans-serif; }
+html[lang="hi"] body, html[lang="bn"] body { font-family: "Noto Sans Devanagari", "Noto Sans Bengali", -apple-system, "Segoe UI", system-ui, sans-serif; }
 html[dir="ltr"] .head, html[dir="ltr"] .authbar, html[dir="ltr"] .form, html[dir="ltr"] .detail, html[dir="ltr"] .empty { text-align: left; }
 html[lang="zh-Hans"] body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
 .card { position: relative; }
