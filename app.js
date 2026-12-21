@@ -13,6 +13,11 @@
     var LANGS = ['ar', 'en', 'zh'];
     var LANG = 'ar';
     var I18N = {
+"إعلان تجريبي": {"en": "Sample listing", "zh": "示例商品"},
+"دي إعلانات تجريبية عشان تشوف شكل الموقع، مش عروض حقيقية ومفيش بايع وراها.": {"en": "These are sample listings that show how the site looks. They are not real offers and there is no seller behind them.", "zh": "这些是示例商品，用于展示网站效果，并非真实出售，也没有卖家。"},
+"الإعلان ده تجريبي للعرض بس. مفيش بايع حقيقي ومفيش رقم للتواصل.": {"en": "This is a sample listing for display only. There is no real seller and no contact number.", "zh": "这是仅供展示的示例商品，没有真实卖家，也没有联系电话。"},
+"أمثلة": {"en": "Examples", "zh": "示例"},
+
 "كل الفئات": {
 "en": "All categories",
 "zh": "所有分类"
@@ -815,6 +820,119 @@
         translateStaticDom();
     }
 
+
+    /* ---------- sample (demo) listings ----------
+       Everything a visitor can mistake for a real offer lives in SAMPLE_LISTINGS.
+       To remove every sample listing in one go: set SEED_SAMPLES = false (or delete
+       SAMPLE_LISTINGS). Nothing else on the site depends on them. */
+    var SEED_SAMPLES = true;
+    var SAMPLE_LISTINGS = [
+        {
+            id: 'sample-phone', sample: true, category: 'mobiles', photo: 'samples/phone.jpg',
+            price: '3,200 د.ل',
+            title: { ar: 'آيفون 13، 128 جيجا، مستعمل', en: 'iPhone 13, 128GB, used', zh: 'iPhone 13，128GB，二手' },
+            desc: {
+                ar: 'مستعمل سنة، البطارية 89%، مع الكرتونة والشاحن. الشاشة سليمة.',
+                en: 'Used for a year, battery at 89%, box and charger included. Screen is clean.',
+                zh: '使用一年，电池 89%，含原包装和充电器，屏幕完好。'
+            },
+            city: { ar: 'بنغازي', en: 'Benghazi', zh: '班加西' },
+            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+        },
+        {
+            id: 'sample-car', sample: true, category: 'cars', photo: 'samples/car.jpg',
+            price: '55,000 د.ل',
+            title: { ar: 'تويوتا كورولا 2015، أوتوماتيك', en: 'Toyota Corolla 2015, automatic', zh: '丰田卡罗拉 2015，自动挡' },
+            desc: {
+                ar: 'ماشية 140 ألف كم، صيانة دورية، تكييف شغال، مفيش حوادث.',
+                en: '140,000 km, serviced regularly, working air conditioning, no accidents.',
+                zh: '行驶 14 万公里，定期保养，空调正常，无事故。'
+            },
+            city: { ar: 'بنغازي', en: 'Benghazi', zh: '班加西' },
+            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+        },
+        {
+            id: 'sample-laptop', sample: true, category: 'electronics', photo: 'samples/laptop.jpg',
+            price: '2,400 د.ل',
+            title: { ar: 'لابتوب لينوفو 14 بوصة، i5', en: 'Lenovo laptop 14 inch, i5', zh: '联想笔记本 14 英寸，i5' },
+            desc: {
+                ar: 'رام 8 جيجا، هارد 256 SSD، بطارية بتقعد 5 ساعات، مع الشاحن.',
+                en: '8GB RAM, 256GB SSD, battery lasts about 5 hours, charger included.',
+                zh: '8GB 内存，256GB 固态硬盘，续航约 5 小时，含充电器。'
+            },
+            city: { ar: 'طرابلس', en: 'Tripoli', zh: '的黎波里' },
+            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+        },
+        {
+            id: 'sample-jacket', sample: true, category: 'clothing', photo: 'samples/jacket.jpg',
+            price: '120 د.ل',
+            title: { ar: 'جاكيت شتوي رجالي، مقاس L', en: "Men's winter jacket, size L", zh: '男士冬季外套，L 码' },
+            desc: {
+                ar: 'لبس مرة واحدة، لون كحلي، دافي ومقاوم للمية.',
+                en: 'Worn once, navy blue, warm and water resistant.',
+                zh: '只穿过一次，藏青色，保暖防泼水。'
+            },
+            city: { ar: 'بنغازي', en: 'Benghazi', zh: '班加西' },
+            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+        },
+        {
+            id: 'sample-sofa', sample: true, category: 'furniture', photo: 'samples/sofa.jpg',
+            price: '1,800 د.ل',
+            title: { ar: 'كنبة 3 مقاعد، قماش بيج', en: 'Three seat sofa, beige fabric', zh: '三人布艺沙发，米色' },
+            desc: {
+                ar: 'حالة ممتازة، مقاس 210 سم، مفيش أي خدوش.',
+                en: 'Excellent condition, 210 cm wide, no scratches.',
+                zh: '状况良好，宽 210 厘米，无划痕。'
+            },
+            city: { ar: 'مصراتة', en: 'Misrata', zh: '米苏拉塔' },
+            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+        },
+        {
+            id: 'sample-gift', sample: true, category: 'gifts', photo: 'samples/gift.jpg',
+            price: '150 د.ل',
+            title: { ar: 'بوكس هدية مع ورد', en: 'Gift box with flowers', zh: '礼盒配鲜花' },
+            desc: {
+                ar: 'بوكس شوكولاتة وبطاقة تهنئة مع بوكيه ورد صغير.',
+                en: 'Chocolate box and a greeting card with a small bouquet.',
+                zh: '巧克力礼盒和贺卡，附小束鲜花。'
+            },
+            city: { ar: 'طرابلس', en: 'Tripoli', zh: '的黎波里' },
+            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+        },
+        {
+            id: 'sample-bike', sample: true, category: 'sports', photo: 'samples/bike.jpg',
+            price: '900 د.ل',
+            title: { ar: 'عجلة جبلية 26 بوصة', en: 'Mountain bike, 26 inch', zh: '26 英寸山地自行车' },
+            desc: {
+                ar: '21 سرعة، فرامل شغالة، الكاوتش جديد.',
+                en: '21 speeds, working brakes, new tyres.',
+                zh: '21 速，刹车正常，新轮胎。'
+            },
+            city: { ar: 'بنغازي', en: 'Benghazi', zh: '班加西' },
+            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+        },
+        {
+            id: 'sample-books', sample: true, category: 'books', photo: 'samples/books.jpg',
+            price: '60 د.ل',
+            title: { ar: 'مجموعة كتب مستعملة', en: 'Bundle of used books', zh: '二手图书一套' },
+            desc: {
+                ar: '6 كتب متنوعة، حالة كويسة، للبيع مع بعض.',
+                en: 'Six mixed books in good condition, sold together.',
+                zh: '六本不同类型的书，状况良好，一起出售。'
+            },
+            city: { ar: 'طرابلس', en: 'Tripoli', zh: '的黎波里' },
+            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+        }
+    ];
+
+    function pick(value) {
+        if (value == null) return '';
+        if (typeof value === 'string') return value;
+        return value[LANG] || value.en || value.ar || '';
+    }
+
+    function sampleRows() { return SEED_SAMPLES ? SAMPLE_LISTINGS : []; }
+
     var CATEGORIES = [
         { id: 'all', ar: t('كل الفئات'), en: 'All categories' },
         { id: 'mobiles', ar: t('موبايلات وتابلت'), en: 'Mobiles and Tablets' },
@@ -1171,7 +1289,7 @@
         if (listing.photo) {
             var img = document.createElement('img');
             img.src = listing.photo;
-            img.alt = listing.title;
+            img.alt = pick(listing.title);
             img.loading = 'lazy';
             photo.appendChild(img);
         } else {
@@ -1185,19 +1303,25 @@
         body.className = 'card-body';
         var title = document.createElement('span');
         title.className = 'card-title';
-        title.textContent = listing.title;
+        title.textContent = pick(listing.title);
         var price = document.createElement('span');
         price.className = 'card-price';
         price.textContent = priceText(listing);
         var meta = document.createElement('span');
         meta.className = 'card-meta';
-        meta.textContent = listing.city + ', ' + listing.country + ' · ' + timeAgo(listing.createdAt);
+        meta.textContent = pick(listing.city) + ', ' + pick(listing.country) + (listing.sample ? '' : ' · ' + timeAgo(listing.createdAt));
         body.appendChild(title);
         body.appendChild(price);
         body.appendChild(meta);
 
         card.appendChild(photo);
         card.appendChild(body);
+        if (listing.sample) {
+            var badge = document.createElement('span');
+            badge.className = 'card-badge';
+            badge.textContent = t('إعلان تجريبي');
+            card.appendChild(badge);
+        }
         return card;
     }
 
@@ -1291,6 +1415,15 @@
             return;
         }
 
+        if (rows.length === 0 && state.listings.length === 0 && sampleRows().length) {
+            var intro = document.createElement('p');
+            intro.className = 'sample-note';
+            intro.textContent = t('دي إعلانات تجريبية عشان تشوف شكل الموقع، مش عروض حقيقية ومفيش بايع وراها.');
+            results.appendChild(intro);
+            sampleRows().forEach(function (listing) { results.appendChild(cardNode(listing)); });
+            return;
+        }
+
         if (rows.length === 0) {
             var box = document.createElement('div');
             box.className = 'empty';
@@ -1329,7 +1462,8 @@
         var host = el('view-detail');
         host.textContent = '';
         var listing = null;
-        for (var i = 0; i < state.listings.length; i++) if (state.listings[i].id === state.detailId) listing = state.listings[i];
+        var pool = state.listings.concat(sampleRows());
+        for (var i = 0; i < pool.length; i++) if (pool[i].id === state.detailId) listing = pool[i];
         if (!listing) { setView('browse'); return; }
 
         var wrap = document.createElement('div');
@@ -1350,9 +1484,16 @@
             wrap.appendChild(img);
         }
 
+        if (listing.sample) {
+            var detailBadge = document.createElement('p');
+            detailBadge.className = 'detail-badge';
+            detailBadge.textContent = t('إعلان تجريبي');
+            wrap.appendChild(detailBadge);
+        }
+
         var title = document.createElement('h2');
         title.className = 'detail-title';
-        title.textContent = listing.title;
+        title.textContent = pick(listing.title);
         wrap.appendChild(title);
 
         var price = document.createElement('p');
@@ -1362,14 +1503,26 @@
 
         var meta = document.createElement('p');
         meta.className = 'detail-meta';
-        meta.textContent = categoryLabel(listing.category) + ' · ' + listing.city + ', ' + listing.country + ' · ' + timeAgo(listing.createdAt);
+        meta.textContent = categoryLabel(listing.category) + ' · ' + pick(listing.city) + ', ' + pick(listing.country) + (listing.sample ? '' : ' · ' + timeAgo(listing.createdAt));
         wrap.appendChild(meta);
 
         if (listing.desc) {
             var desc = document.createElement('p');
             desc.className = 'detail-desc';
-            desc.textContent = listing.desc;
+            desc.textContent = pick(listing.desc);
             wrap.appendChild(desc);
+        }
+
+        if (listing.sample) {
+            var demoBox = document.createElement('div');
+            demoBox.className = 'contact';
+            var demoNote = document.createElement('p');
+            demoNote.className = 'note';
+            demoNote.textContent = t('الإعلان ده تجريبي للعرض بس. مفيش بايع حقيقي ومفيش رقم للتواصل.');
+            demoBox.appendChild(demoNote);
+            wrap.appendChild(demoBox);
+            host.appendChild(wrap);
+            return;
         }
 
         var contact = document.createElement('div');

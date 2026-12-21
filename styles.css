@@ -175,3 +175,9 @@ body {
 .lang-btn.is-active { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
 html[dir="ltr"] .head, html[dir="ltr"] .authbar, html[dir="ltr"] .form, html[dir="ltr"] .detail, html[dir="ltr"] .empty { text-align: left; }
 html[lang="zh-Hans"] body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+.card { position: relative; }
+.card-badge { position: absolute; top: 6px; inset-inline-start: 6px; z-index: 2; background: #111; color: #fff;
+    font-size: 10px; line-height: 1; padding: 5px 7px; border-radius: 999px; letter-spacing: .2px; }
+.sample-note { grid-column: 1 / -1; margin: 0 0 4px; font-size: 12px; color: var(--ink-2); background: #f6f4ef;
+    border: 1px solid var(--hairline); border-radius: 12px; padding: 10px 12px; }
+.detail-badge { align-self: flex-start; background: #111; color: #fff; font-size: 11px; padding: 5px 9px; border-radius: 999px; margin: 0; }
