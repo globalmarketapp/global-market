@@ -31,4 +31,6 @@
   <url><loc>https://globalmarketapp.github.io/global-market/en-c-books.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/en-c-animals.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/en-c-services.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

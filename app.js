@@ -3094,6 +3094,38 @@
 "bn": "বিশেষ, ",
 "tl": "Naka-feature hanggang ",
 "id": "Unggulan hingga "
+},
+"Global Market منصة يملكها محمد صالح أحمد، من بنغازي، ليبيا. ": {
+"en": "Global Market is owned by Mohamed Saleh Ahmed, based in Benghazi, Libya. ",
+"zh": "Global Market 由 Mohamed Saleh Ahmed 所有，位于利比亚班加西。",
+"fr": "Global Market appartient à Mohamed Saleh Ahmed, basé à Benghazi, en Libye. ",
+"es": "Global Market es propiedad de Mohamed Saleh Ahmed, con base en Bengasi, Libia. ",
+"de": "Global Market gehört Mohamed Saleh Ahmed mit Sitz in Bengasi, Libyen. ",
+"it": "Global Market è di Mohamed Saleh Ahmed, con sede a Bengasi, Libia. ",
+"pt": "O Global Market pertence a Mohamed Saleh Ahmed, sediado em Benghazi, na Líbia. ",
+"ru": "Global Market принадлежит Мохамеду Салеху Ахмеду, Бенгази, Ливия. ",
+"tr": "Global Market, Bingazi, Libya merkezli Mohamed Saleh Ahmed'e aittir. ",
+"hi": "Global Market के मालिक मोहम्मद सालेह अहमद हैं, बेनगाज़ी, लीबिया। ",
+"ur": "Global Market کے مالک محمد صالح احمد ہیں، بن غازی، لیبیا۔ ",
+"bn": "Global Market-এর মালিক মোহাম্মদ সালেহ আহমেদ, বেনগাজি, লিবিয়া। ",
+"tl": "Pagmamay-ari ng Global Market si Mohamed Saleh Ahmed, nakabase sa Benghazi, Libya. ",
+"id": "Global Market dimiliki oleh Mohamed Saleh Ahmed, berbasis di Benghazi, Libya. "
+},
+"عن المنصة": {
+"en": "About the platform",
+"zh": "关于平台",
+"fr": "À propos",
+"es": "Acerca de",
+"de": "Über uns",
+"it": "Chi siamo",
+"pt": "Sobre",
+"ru": "О платформе",
+"tr": "Hakkında",
+"hi": "प्लेटफ़ॉर्म के बारे में",
+"ur": "پلیٹ فارم کے بارے میں",
+"bn": "প্ল্যাটফর্ম সম্পর্কে",
+"tl": "Tungkol sa platform",
+"id": "Tentang platform"
 }
 };
     var META = {
