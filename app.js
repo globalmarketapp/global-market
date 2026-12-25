@@ -3111,21 +3111,21 @@
 "tl": "Tungkol sa platform",
 "id": "Tentang platform"
 },
-"Global Market منصة أسسها ويملكها محمد صالح أحمد، من مصر. ": {
-"en": "Global Market was founded and is owned by Mohamed Saleh Ahmed, based in Egypt. ",
-"zh": "Global Market 由 Mohamed Saleh Ahmed 创立并拥有，位于埃及。",
-"fr": "Global Market a été fondé et appartient à Mohamed Saleh Ahmed, basé en Égypte. ",
-"es": "Global Market fue fundado y es propiedad de Mohamed Saleh Ahmed, con base en Egipto. ",
-"de": "Global Market wurde von Mohamed Saleh Ahmed gegründet und gehört ihm; er ist in Ägypten ansässig. ",
-"it": "Global Market è stato fondato ed è di proprietà di Mohamed Saleh Ahmed, con sede in Egitto. ",
-"pt": "O Global Market foi fundado e pertence a Mohamed Saleh Ahmed, sediado no Egito. ",
-"ru": "Global Market основан и принадлежит Мохамеду Салеху Ахмеду, Египет. ",
-"tr": "Global Market, Mısır merkezli Mohamed Saleh Ahmed tarafından kuruldu ve ona aittir. ",
-"hi": "Global Market की स्थापना मोहम्मद सालेह अहमद ने की है और यह उनका है, मिस्र में स्थित। ",
-"ur": "Global Market محمد صالح احمد نے قائم کیا اور یہ ان کی ملکیت ہے، مصر میں مقیم۔ ",
-"bn": "Global Market মোহাম্মদ সালেহ আহমেদ প্রতিষ্ঠা করেছেন এবং এটি তাঁর, মিশরে অবস্থিত। ",
-"tl": "Itinatag at pagmamay-ari ng Global Market si Mohamed Saleh Ahmed, nakabase sa Egypt. ",
-"id": "Global Market didirikan dan dimiliki oleh Mohamed Saleh Ahmed, berbasis di Mesir. "
+"Global Market منصة أسسها ويملكها محمد صالح أحمد، رجل أعمال مصري مقيم في مصر. ": {
+"en": "Global Market was founded and is owned by Mohamed Saleh Ahmed, an Egyptian businessman based in Egypt. ",
+"zh": "Global Market 由埃及商人 Mohamed Saleh Ahmed 创立并拥有，现居埃及。",
+"fr": "Global Market a été fondé et appartient à Mohamed Saleh Ahmed, homme d'affaires égyptien basé en Égypte. ",
+"es": "Global Market fue fundado y es propiedad de Mohamed Saleh Ahmed, empresario egipcio con base en Egipto. ",
+"de": "Global Market wurde von dem ägyptischen Geschäftsmann Mohamed Saleh Ahmed gegründet und gehört ihm; er lebt in Ägypten. ",
+"it": "Global Market è stato fondato ed è di proprietà di Mohamed Saleh Ahmed, imprenditore egiziano con sede in Egitto. ",
+"pt": "O Global Market foi fundado e pertence a Mohamed Saleh Ahmed, empresário egípcio sediado no Egito. ",
+"ru": "Global Market основан и принадлежит египетскому предпринимателю Мохамеду Салеху Ахмеду, живущему в Египте. ",
+"tr": "Global Market, Mısır'da yaşayan Mısırlı iş insanı Mohamed Saleh Ahmed tarafından kuruldu ve ona aittir. ",
+"hi": "Global Market की स्थापना मिस्र के व्यवसायी मोहम्मद सालेह अहमद ने की है और यह उनका है, वे मिस्र में रहते हैं। ",
+"ur": "Global Market مصر کے تاجر محمد صالح احمد نے قائم کیا اور یہ ان کی ملکیت ہے، وہ مصر میں مقیم ہیں۔ ",
+"bn": "Global Market মিশরের ব্যবসায়ী মোহাম্মদ সালেহ আহমেদ প্রতিষ্ঠা করেছেন এবং এটি তাঁর, তিনি মিশরে থাকেন। ",
+"tl": "Itinatag at pagmamay-ari ng Global Market ng negosyanteng Ehipsyo na si Mohamed Saleh Ahmed, nakabase sa Egypt. ",
+"id": "Global Market didirikan dan dimiliki oleh pengusaha Mesir Mohamed Saleh Ahmed, yang berbasis di Mesir. "
 }
 };
     var META = {
