@@ -2703,22 +2703,6 @@
 "tl": "hal. 320 dolyar, o iwanang blangko para presyo kung tatanungin",
 "id": "mis. 320 dolar, atau biarkan kosong untuk harga nego"
 },
-"مثال: بنغازي": {
-"en": "e.g. Benghazi",
-"zh": "例如：班加西",
-"fr": "ex. Benghazi",
-"es": "p. ej. Bengasi",
-"de": "z. B. Bengasi",
-"it": "es. Bengasi",
-"pt": "ex. Bengasi",
-"ru": "например: Бенгази",
-"tr": "örn. Bingazi",
-"hi": "जैसे बेनगाज़ी",
-"ur": "مثلاً بن غازی",
-"bn": "যেমন বেনগাজি",
-"tl": "hal. Benghazi",
-"id": "mis. Benghazi"
-},
 "الحالة، المقاس، إيه اللي جوه، أي حاجة تفيد المشتري": {
 "en": "Condition, size, what is included, anything that helps the buyer",
 "zh": "成色、尺寸、包含内容，以及任何对买家有用的信息",
@@ -2779,34 +2763,6 @@
 "tl": "Isang taong gamit, 89% ang baterya, may kahon at charger. Malinis ang screen.",
 "id": "Dipakai setahun, baterai 89%, lengkap kotak dan charger. Layar mulus."
 },
-"بنغازي": {
-"fr": "Benghazi",
-"es": "Bengasi",
-"de": "Bengasi",
-"it": "Bengasi",
-"pt": "Bengasi",
-"ru": "Бенгази",
-"tr": "Bingazi",
-"hi": "बेनगाज़ी",
-"ur": "بن غازی",
-"bn": "বেনগাজি",
-"tl": "Benghazi",
-"id": "Benghazi"
-},
-"ليبيا": {
-"fr": "Libye",
-"es": "Libia",
-"de": "Libyen",
-"it": "Libia",
-"pt": "Líbia",
-"ru": "Ливия",
-"tr": "Libya",
-"hi": "लीबिया",
-"ur": "لیبیا",
-"bn": "লিবিয়া",
-"tl": "Libya",
-"id": "Libya"
-},
 "تويوتا كورولا 2015، أوتوماتيك": {
 "fr": "Toyota Corolla 2015, automatique",
 "es": "Toyota Corolla 2015, automático",
@@ -2863,20 +2819,6 @@
 "tl": "8GB RAM, 256GB SSD, tumatagal ng mga 5 oras ang baterya, may charger.",
 "id": "RAM 8GB, SSD 256GB, baterai sekitar 5 jam, termasuk charger."
 },
-"طرابلس": {
-"fr": "Tripoli",
-"es": "Trípoli",
-"de": "Tripolis",
-"it": "Tripoli",
-"pt": "Trípoli",
-"ru": "Триполи",
-"tr": "Trablus",
-"hi": "त्रिपोली",
-"ur": "طرابلس",
-"bn": "ত্রিপোলি",
-"tl": "Tripoli",
-"id": "Tripoli"
-},
 "جاكيت شتوي رجالي، مقاس L": {
 "fr": "Veste d'hiver pour homme, taille L",
 "es": "Chaqueta de invierno de hombre, talla L",
@@ -2932,20 +2874,6 @@
 "bn": "খুব ভালো অবস্থা, ২১০ সেমি চওড়া, কোনো দাগ নেই।",
 "tl": "Napakagandang kondisyon, 210 cm ang lapad, walang gasgas.",
 "id": "Kondisi sangat baik, lebar 210 cm, tanpa goresan."
-},
-"مصراتة": {
-"fr": "Misrata",
-"es": "Misrata",
-"de": "Misrata",
-"it": "Misurata",
-"pt": "Misrata",
-"ru": "Мисурата",
-"tr": "Misrata",
-"hi": "मिसराता",
-"ur": "مصراتہ",
-"bn": "মিসরাতা",
-"tl": "Misrata",
-"id": "Misrata"
 },
 "بوكس هدية مع ورد": {
 "fr": "Coffret cadeau avec fleurs",
@@ -3126,6 +3054,86 @@
 "bn": "Global Market মিশরের ব্যবসায়ী মোহাম্মদ সালেহ আহমেদ প্রতিষ্ঠা করেছেন এবং এটি তাঁর, তিনি মিশরে থাকেন। ",
 "tl": "Itinatag at pagmamay-ari ng Global Market ng negosyanteng Ehipsyo na si Mohamed Saleh Ahmed, nakabase sa Egypt. ",
 "id": "Global Market didirikan dan dimiliki oleh pengusaha Mesir Mohamed Saleh Ahmed, yang berbasis di Mesir. "
+},
+"القاهرة": {
+"en": "Cairo",
+"zh": "开罗",
+"fr": "Le Caire",
+"es": "El Cairo",
+"de": "Kairo",
+"it": "Il Cairo",
+"pt": "Cairo",
+"ru": "Каир",
+"tr": "Kahire",
+"hi": "काहिरा",
+"ur": "قاہرہ",
+"bn": "কায়রো",
+"tl": "Cairo",
+"id": "Kairo"
+},
+"الإسكندرية": {
+"en": "Alexandria",
+"zh": "亚历山大",
+"fr": "Alexandrie",
+"es": "Alejandría",
+"de": "Alexandria",
+"it": "Alessandria",
+"pt": "Alexandria",
+"ru": "Александрия",
+"tr": "İskenderiye",
+"hi": "अलेक्ज़ेंड्रिया",
+"ur": "اسکندریہ",
+"bn": "আলেকজান্ড্রিয়া",
+"tl": "Alexandria",
+"id": "Alexandria"
+},
+"المنصورة": {
+"en": "Mansoura",
+"zh": "曼苏拉",
+"fr": "Mansourah",
+"es": "Mansura",
+"de": "Mansura",
+"it": "Mansura",
+"pt": "Mansoura",
+"ru": "Мансура",
+"tr": "Mansura",
+"hi": "मंसूरा",
+"ur": "منصورہ",
+"bn": "মানসুরা",
+"tl": "Mansoura",
+"id": "Mansoura"
+},
+"مصر": {
+"en": "Egypt",
+"zh": "埃及",
+"fr": "Égypte",
+"es": "Egipto",
+"de": "Ägypten",
+"it": "Egitto",
+"pt": "Egito",
+"ru": "Египет",
+"tr": "Mısır",
+"hi": "मिस्र",
+"ur": "مصر",
+"bn": "মিশর",
+"tl": "Egypt",
+"id": "Mesir"
+},
+"مثال: القاهرة": {
+"en": "e.g. Cairo",
+"zh": "例如：开罗",
+"fr": "ex. Le Caire",
+"es": "p. ej. El Cairo",
+"de": "z. B. Kairo",
+"it": "es. Il Cairo",
+"pt": "ex. Cairo",
+"ru": "например: Каир",
+"tr": "örn. Kahire",
+"hi": "जैसे काहिरा",
+"ur": "مثلاً قاہرہ",
+"bn": "যেমন কায়রো",
+"tl": "hal. Cairo",
+"id": "mis. Kairo"
 }
 };
     var META = {
@@ -3368,8 +3376,8 @@
                 en: 'Used for a year, battery at 89%, box and charger included. Screen is clean.',
                 zh: '使用一年，电池 89%，含原包装和充电器，屏幕完好。'
             },
-            city: { ar: 'بنغازي', en: 'Benghazi', zh: '班加西' },
-            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+            city: { ar: 'القاهرة', en: 'Cairo', zh: '开罗' },
+            country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-car', sample: true, category: 'cars', photo: 'samples/car.jpg',
@@ -3380,8 +3388,8 @@
                 en: '140,000 km, serviced regularly, working air conditioning, no accidents.',
                 zh: '行驶 14 万公里，定期保养，空调正常，无事故。'
             },
-            city: { ar: 'بنغازي', en: 'Benghazi', zh: '班加西' },
-            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+            city: { ar: 'القاهرة', en: 'Cairo', zh: '开罗' },
+            country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-laptop', sample: true, category: 'electronics', photo: 'samples/laptop.jpg',
@@ -3392,8 +3400,8 @@
                 en: '8GB RAM, 256GB SSD, battery lasts about 5 hours, charger included.',
                 zh: '8GB 内存，256GB 固态硬盘，续航约 5 小时，含充电器。'
             },
-            city: { ar: 'طرابلس', en: 'Tripoli', zh: '的黎波里' },
-            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+            city: { ar: 'الإسكندرية', en: 'Alexandria', zh: '亚历山大' },
+            country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-jacket', sample: true, category: 'clothing', photo: 'samples/jacket.jpg',
@@ -3404,8 +3412,8 @@
                 en: 'Worn once, navy blue, warm and water resistant.',
                 zh: '只穿过一次，藏青色，保暖防泼水。'
             },
-            city: { ar: 'بنغازي', en: 'Benghazi', zh: '班加西' },
-            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+            city: { ar: 'القاهرة', en: 'Cairo', zh: '开罗' },
+            country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-sofa', sample: true, category: 'furniture', photo: 'samples/sofa.jpg',
@@ -3416,8 +3424,8 @@
                 en: 'Excellent condition, 210 cm wide, no scratches.',
                 zh: '状况良好，宽 210 厘米，无划痕。'
             },
-            city: { ar: 'مصراتة', en: 'Misrata', zh: '米苏拉塔' },
-            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+            city: { ar: 'المنصورة', en: 'Mansoura', zh: '曼苏拉' },
+            country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-gift', sample: true, category: 'gifts', photo: 'samples/gift.jpg',
@@ -3428,8 +3436,8 @@
                 en: 'Chocolate box and a greeting card with a small bouquet.',
                 zh: '巧克力礼盒和贺卡，附小束鲜花。'
             },
-            city: { ar: 'طرابلس', en: 'Tripoli', zh: '的黎波里' },
-            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+            city: { ar: 'الإسكندرية', en: 'Alexandria', zh: '亚历山大' },
+            country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-bike', sample: true, category: 'sports', photo: 'samples/bike.jpg',
@@ -3440,8 +3448,8 @@
                 en: '21 speeds, working brakes, new tyres.',
                 zh: '21 速，刹车正常，新轮胎。'
             },
-            city: { ar: 'بنغازي', en: 'Benghazi', zh: '班加西' },
-            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+            city: { ar: 'القاهرة', en: 'Cairo', zh: '开罗' },
+            country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-books', sample: true, category: 'books', photo: 'samples/books.jpg',
@@ -3452,8 +3460,8 @@
                 en: 'Six mixed books in good condition, sold together.',
                 zh: '六本不同类型的书，状况良好，一起出售。'
             },
-            city: { ar: 'طرابلس', en: 'Tripoli', zh: '的黎波里' },
-            country: { ar: 'ليبيا', en: 'Libya', zh: '利比亚' }
+            city: { ar: 'الإسكندرية', en: 'Alexandria', zh: '亚历山大' },
+            country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         }
     ];
 
