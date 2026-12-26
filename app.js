@@ -2193,7 +2193,7 @@
 },
 "بيع وشراء في العالم كله: انشر إعلانك مجانًا، المشتري يلاقي اللي بيدوّر عليه، والاتنين يتكلموا مع بعض مباشرة.": {
 "en": "Buy and sell worldwide: post your listing free, find what you are looking for, and talk to each other directly.",
-"zh": "买卖市场：免费发布商品，买家找到所需，双方直接沟通。",
+"zh": "全球买卖：免费发布商品，买家找到所需，双方直接沟通。",
 "fr": "Achetez et vendez : publiez votre annonce gratuitement, trouvez ce que vous cherchez et parlez-vous directement.",
 "es": "Compra y vende: publica tu anuncio gratis, encuentra lo que buscas y hablad directamente.",
 "de": "Kaufen und verkaufen: Inserat kostenlos aufgeben, finden was du suchst und direkt miteinander reden.",
@@ -3155,17 +3155,17 @@
     var META = {
         ar: {
             title: 'Global Market — سوق للبيع والشراء',
-            desc: 'سوق للبيع والشراء: انشر إعلانك مجانًا، المشتري يلاقيه ويتكلم معاك مباشرة. لا دفع على الموقع ولا عمولة.',
+            desc: 'بيع وشراء في العالم كله: انشر إعلانك مجانًا، المشتري يلاقيه ويتكلم معاك مباشرة. لا دفع على الموقع ولا عمولة.',
             locale: 'ar_AR'
         },
         en: {
             title: 'Global Market — buy and sell, free to post',
-            desc: 'Buy and sell: post your listing free, buyers contact you directly. No payment on the site and no commission.',
+            desc: 'Buy and sell worldwide: post your listing free, buyers contact you directly. No payment on the site and no commission.',
             locale: 'en_US'
         },
         zh: {
             title: 'Global Market — 免费发布，买卖自由',
-            desc: '买卖市场：免费发布商品，买家直接联系你。网站不处理付款，也不收取佣金。',
+            desc: '全球买卖：免费发布商品，买家直接联系你。网站不处理付款，也不收取佣金。',
             locale: 'zh_CN'
         },
         fr: {
@@ -3826,7 +3826,9 @@
     }
 
     function priceText(listing) {
-        return listing.price ? listing.price : t('السعر على السؤال');
+        if (!listing.price) return t('السعر على السؤال');
+        if (LANG === 'ar') return listing.price;
+        return String(listing.price).replace(/\s*ج\.م/g, ' EGP');
     }
 
     function timeAgo(ts) {
