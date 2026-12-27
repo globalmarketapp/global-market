@@ -41,4 +41,19 @@
   <url><loc>https://globalmarketapp.github.io/global-market/en-property-renting.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/phone-buying.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/en-phone-buying.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja.html</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-mobiles.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-cars.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-electronics.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-clothing.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-gifts.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-furniture.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-appliances.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-property.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-tools.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-sports.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-kids.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-books.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-animals.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/ja-c-services.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
