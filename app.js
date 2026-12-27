@@ -3530,6 +3530,114 @@
 "id": "mis. Kairo",
 "ja": "例: カイロ",
 "ko": "예: 카이로",
+},
+"شارك الإعلان": {
+"en": "Share this listing",
+"zh": "分享这条广告",
+"ja": "この広告を共有",
+"ko": "이 광고 공유",
+"fr": "Partager l'annonce",
+"es": "Compartir el anuncio",
+"de": "Inserat teilen",
+"it": "Condividi l'annuncio",
+"pt": "Compartilhar o anúncio",
+"ru": "Поделиться объявлением",
+"tr": "İlanı paylaş",
+"hi": "लिस्टिंग साझा करें",
+"ur": "اشتہار شیئر کریں",
+"bn": "বিজ্ঞাপন শেয়ার করুন",
+"tl": "Ibahagi ang listing",
+"id": "Bagikan iklan"
+},
+"اتنسخ اللينك": {
+"en": "Link copied",
+"zh": "链接已复制",
+"ja": "リンクをコピーしました",
+"ko": "링크가 복사되었습니다",
+"fr": "Lien copié",
+"es": "Enlace copiado",
+"de": "Link kopiert",
+"it": "Link copiato",
+"pt": "Link copiado",
+"ru": "Ссылка скопирована",
+"tr": "Bağlantı kopyalandı",
+"hi": "लिंक कॉपी हो गया",
+"ur": "لنک کاپی ہو گیا",
+"bn": "লিংক কপি হয়েছে",
+"tl": "Nakopya ang link",
+"id": "Tautan disalin"
+},
+"كل إعلانات البايع": {
+"en": "All listings from this seller",
+"zh": "该卖家的全部广告",
+"ja": "この出品者の広告すべて",
+"ko": "이 판매자의 광고 전체",
+"fr": "Toutes les annonces de ce vendeur",
+"es": "Todos los anuncios de este vendedor",
+"de": "Alle Inserate dieses Verkäufers",
+"it": "Tutti gli annunci di questo venditore",
+"pt": "Todos os anúncios deste vendedor",
+"ru": "Все объявления продавца",
+"tr": "Bu satıcının tüm ilanları",
+"hi": "इस विक्रेता की सभी लिस्टिंग",
+"ur": "اس بیچنے والے کے تمام اشتہارات",
+"bn": "এই বিক্রেতার সব বিজ্ঞাপন",
+"tl": "Lahat ng listing ng nagbebenta",
+"id": "Semua iklan penjual ini"
+},
+"إعلانات مشابهة": {
+"en": "Similar listings",
+"zh": "类似广告",
+"ja": "似ている広告",
+"ko": "비슷한 광고",
+"fr": "Annonces similaires",
+"es": "Anuncios similares",
+"de": "Ähnliche Inserate",
+"it": "Annunci simili",
+"pt": "Anúncios semelhantes",
+"ru": "Похожие объявления",
+"tr": "Benzer ilanlar",
+"hi": "मिलती-जुलती लिस्टिंग",
+"ur": "ملتے جلتے اشتہارات",
+"bn": "একই ধরনের বিজ্ঞাপন",
+"tl": "Katulad na listing",
+"id": "Iklan serupa"
+},
+"نصايح سريعة قبل ما تنشر": {
+"en": "Quick tips before you post",
+"zh": "发布前的快速提示",
+"ja": "投稿前のヒント",
+"ko": "올리기 전 빠른 팁"
+},
+"صوّر الحاجة في النور النهار، مش في جراج مظلم.": {
+"en": "Photograph it in daylight, not in a dark garage.",
+"zh": "在白天拍照，不要在地下车库。",
+"ja": "暗いガレージではなく昼光で撮る。",
+"ko": "어두운 주차장이 아니라 낮에 촬영하세요."
+},
+"اكتب الموديل والسنة أو المقاس بالظبط.": {
+"en": "Write the exact model and year, or the exact size.",
+"zh": "写清型号和年份，或准确尺寸。",
+"ja": "型番と年式、または正確なサイズを書く。",
+"ko": "모델과 연식 또는 정확한 치수를 쓰세요."
+},
+"قول الحالة بصراحة، واذكر أي عيب.": {
+"en": "State the condition honestly, and name any fault.",
+"zh": "如实说明状况，指出任何瑕疵。",
+"ja": "状態を正直に、傷や不具合も書く。",
+"ko": "상태를 솔직히 쓰고 흠도 밝히세요."
+},
+"وضّح لو السعر قابل للتفاوض.": {
+"en": "Say whether the price is negotiable.",
+"zh": "说明价格是否可议。",
+"ja": "価格が相談可かどうかを書く。",
+"ko": "가격 협의 가능 여부를 밝히세요."
+},
+"ما تطلبش عربون قبل المقابلة، وما تدفعش قبل المعاينة.": {
+"en": "Do not ask for a deposit before meeting, and do not pay before you inspect.",
+"zh": "见面之前不要定金，验货之前不要付款。",
+"ja": "会う前の手付金は求めず、確認前の支払いはしない。",
+"ko": "만나기 전 예약금을 요구하지 말고, 확인 전 결제하지 마세요."
 }
 };
     var META = {
@@ -3912,6 +4020,7 @@
     var state = {
         view: 'browse',
         query: '',
+        seller: '',
         cat: BOOT_CAT,
         country: 'all',
         detailId: null,
@@ -4352,14 +4461,34 @@
         });
     }
 
+
+    /* Arabic-aware search: unify alef/hamza forms, ta marbuta, ya/alef maqsura,
+       strip diacritics and the definite article, so موبايل / موبيل / تليفون all match. */
+    function normAr(input) {
+        var v = String(input == null ? '' : input).toLowerCase();
+        try { v = v.normalize('NFKD'); } catch (e) {}
+        v = v.replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '');
+        v = v.replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627');
+        v = v.replace(/\u0649/g, '\u064A').replace(/\u0626/g, '\u064A').replace(/\u0624/g, '\u0648');
+        v = v.replace(/\u0629/g, '\u0647').replace(/\u0640/g, '');
+        v = v.replace(/\bال/g, ' ').replace(/\s+/g, ' ');
+        return v.trim();
+    }
+    function searchHay(listing) {
+        var parts = [pick(listing.title), pick(listing.desc), pick(listing.city), pick(listing.country),
+                     categoryLabel(listing.category)];
+        return normAr(parts.join(' '));
+    }
+
     function filtered() {
-        var q = state.query.trim().toLowerCase();
+        var tokens = normAr(state.query.trim()).split(' ').filter(Boolean);
         return featuredFirst(state.listings.filter(function (listing) {
             if (state.cat !== 'all' && listing.category !== state.cat) return false;
             if (state.country !== 'all' && listing.country !== state.country) return false;
-            if (q) {
-                var hay = (listing.title + ' ' + listing.desc + ' ' + listing.city + ' ' + listing.country + ' ' + categoryLabel(listing.category)).toLowerCase();
-                if (hay.indexOf(q) === -1) return false;
+            if (state.seller && normalizePhone(listing.phone) !== state.seller) return false;
+            if (tokens.length) {
+                var hay = searchHay(listing);
+                for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) === -1) return false;
             }
             return true;
         }));
@@ -4534,6 +4663,43 @@
             wrap.appendChild(desc);
         }
 
+        var actionsRow = document.createElement('div');
+        actionsRow.className = 'actions';
+        var shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.className = 'btn btn-ghost';
+        shareBtn.textContent = t('شارك الإعلان');
+        shareBtn.addEventListener('click', function () {
+            var base = (document.body.getAttribute('data-gm-ar') || location.href).replace(/[^/]*$/, '');
+            var url = listing.owner_listing
+                ? base + 'l-' + String(listing.id).replace(/-/g, '').slice(0, 10) + '.html'
+                : base;
+            var done = function () { shareBtn.textContent = t('اتنسخ اللينك'); };
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
+                else done();
+            } catch (e) { done(); }
+        });
+        actionsRow.appendChild(shareBtn);
+        if (!listing.sample && normalizePhone(listing.phone)) {
+            var sellerBtn = document.createElement('button');
+            sellerBtn.type = 'button';
+            sellerBtn.className = 'btn btn-ghost';
+            sellerBtn.textContent = t('كل إعلانات البايع');
+            sellerBtn.addEventListener('click', function () {
+                state.seller = normalizePhone(listing.phone);
+                state.cat = 'all';
+                state.query = '';
+                try { el('search').value = ''; } catch (e) {}
+                state.view = 'browse';
+                renderCats();
+                renderBrowse();
+                window.scrollTo(0, 0);
+            });
+            actionsRow.appendChild(sellerBtn);
+        }
+        wrap.appendChild(actionsRow);
+
         if (listing.sample) {
             var demoBox = document.createElement('div');
             demoBox.className = 'contact';
@@ -4544,6 +4710,35 @@
             wrap.appendChild(demoBox);
             host.appendChild(wrap);
             return;
+        }
+
+        var sameCat = state.listings.filter(function (l) {
+            return l.id !== listing.id && l.category === listing.category;
+        }).slice(0, 3);
+        if (sameCat.length) {
+            var simWrap = document.createElement('div');
+            simWrap.className = 'seo-cats';
+            var simHead = document.createElement('h2');
+            simHead.textContent = t('إعلانات مشابهة');
+            simWrap.appendChild(simHead);
+            var simList = document.createElement('ul');
+            sameCat.forEach(function (l) {
+                var li = document.createElement('li');
+                var a2 = document.createElement('a');
+                a2.href = '#';
+                a2.textContent = pick(l.title);
+                a2.addEventListener('click', function (ev) {
+                    ev.preventDefault();
+                    state.detailId = l.id;
+                    state.view = 'detail';
+                    renderDetail();
+                    window.scrollTo(0, 0);
+                });
+                li.appendChild(a2);
+                simList.appendChild(li);
+            });
+            simWrap.appendChild(simList);
+            wrap.appendChild(simWrap);
         }
 
         var contact = document.createElement('div');
