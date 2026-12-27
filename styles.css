@@ -209,3 +209,5 @@ html[lang="zh-Hans"] body { font-family: -apple-system, "PingFang SC", "Hiragino
 
 .prose { margin: 0 0 14px; font-size: 15px; line-height: 26px; color: var(--ink); }
 .qa-q { margin: 22px 0 8px; font-size: 17px; line-height: 25px; font-weight: 600; color: var(--ink); }
+html[lang="ja"] body { font-family: -apple-system, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Meiryo", system-ui, sans-serif; }
+html[lang="ko"] body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; }
