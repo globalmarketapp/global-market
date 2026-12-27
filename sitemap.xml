@@ -33,4 +33,12 @@
   <url><loc>https://globalmarketapp.github.io/global-market/en-c-services.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/en-about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/car-buying.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-car-buying.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/property-renting.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-property-renting.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/phone-buying.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-phone-buying.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
