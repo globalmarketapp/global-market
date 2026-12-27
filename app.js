@@ -10,9 +10,9 @@
 
     /* ---------- languages ---------- */
     var LANG_KEY = 'global-market.lang';
-    var LANGS = ['ar', 'en', 'fr', 'es', 'de', 'it', 'pt', 'ru', 'tr', 'hi', 'ur', 'bn', 'tl', 'id', 'zh', 'ja'];
+    var LANGS = ['ar', 'en', 'fr', 'es', 'de', 'it', 'pt', 'ru', 'tr', 'hi', 'ur', 'bn', 'tl', 'id', 'zh', 'ja', 'ko'];
     var RTL_LANGS = ['ar', 'ur'];
-    var HTML_LANG = { ar: 'ar', en: 'en', fr: 'fr', es: 'es', de: 'de', it: 'it', pt: 'pt', ru: 'ru', tr: 'tr', hi: 'hi', ur: 'ur', bn: 'bn', tl: 'tl', id: 'id', zh: 'zh-Hans', ja: 'ja'};
+    var HTML_LANG = { ar: 'ar', en: 'en', fr: 'fr', es: 'es', de: 'de', it: 'it', pt: 'pt', ru: 'ru', tr: 'tr', hi: 'hi', ur: 'ur', bn: 'bn', tl: 'tl', id: 'id', zh: 'zh-Hans', ja: 'ja', ko: 'ko'};
     var LANG = 'ar';
     var I18N = {
 "إعلان تجريبي": {
@@ -31,6 +31,7 @@
 "tl": "Halimbawang listing",
 "id": "Iklan contoh",
 "ja": "サンプル広告",
+"ko": "샘플 광고",
 },
 "دي إعلانات تجريبية عشان تشوف شكل الموقع، مش عروض حقيقية ومفيش بايع وراها.": {
 "en": "These are sample listings that show how the site looks. They are not real offers and there is no seller behind them.",
@@ -48,6 +49,7 @@
 "tl": "Ito ay mga halimbawang listing para makita mo kung ano ang hitsura ng site. Hindi ito tunay na alok at walang nagbebenta sa likod nito.",
 "id": "Ini iklan contoh supaya Anda melihat bagaimana tampilan situs. Ini bukan penawaran nyata dan tidak ada penjual di baliknya.",
 "ja": "これはサイトの見た目を紹介するためのサンプル広告です。実際の出品ではなく、売り手もいません。",
+"ko": "사이트 모습을 보여주기 위한 샘플 광고입니다. 실제 판매글이 아니며 판매자도 없습니다.",
 },
 "الإعلان ده تجريبي للعرض بس. مفيش بايع حقيقي ومفيش رقم للتواصل.": {
 "en": "This is a sample listing for display only. There is no real seller and no contact number.",
@@ -65,6 +67,7 @@
 "tl": "Halimbawa lang ang listing na ito para makita ang site. Walang tunay na nagbebenta at walang numero ng kontak.",
 "id": "Iklan ini hanya contoh untuk tampilan. Tidak ada penjual nyata dan tidak ada nomor kontak.",
 "ja": "これは表示用のサンプル広告です。実際の売り手も連絡先もありません。",
+"ko": "화면 표시용 샘플 광고입니다. 실제 판매자도 연락처도 없습니다.",
 },
 "أمثلة": {
 "en": "Examples",
@@ -82,6 +85,7 @@
 "tl": "Mga halimbawa",
 "id": "Contoh",
 "ja": "例",
+"ko": "예시",
 },
 "كل الفئات": {
 "en": "All categories",
@@ -99,6 +103,7 @@
 "tl": "Lahat ng kategorya",
 "id": "Semua kategori",
 "ja": "すべてのカテゴリー",
+"ko": "모든 카테고리",
 },
 "موبايلات وتابلت": {
 "en": "Mobiles and tablets",
@@ -116,6 +121,7 @@
 "tl": "Cellphone at tablet",
 "id": "Ponsel dan tablet",
 "ja": "携帯電話・タブレット",
+"ko": "휴대폰·태블릿",
 },
 "عربيات ومركبات": {
 "en": "Cars and vehicles",
@@ -133,6 +139,7 @@
 "tl": "Kotse at sasakyan",
 "id": "Mobil dan kendaraan",
 "ja": "車・車両",
+"ko": "자동차·차량",
 },
 "إلكترونيات": {
 "en": "Electronics",
@@ -150,6 +157,7 @@
 "tl": "Electronics",
 "id": "Elektronik",
 "ja": "電子機器",
+"ko": "전자제품",
 },
 "ملابس وموضة": {
 "en": "Clothing and fashion",
@@ -167,6 +175,7 @@
 "tl": "Damit at fashion",
 "id": "Pakaian dan mode",
 "ja": "衣類・ファッション",
+"ko": "의류·패션",
 },
 "هدايا": {
 "en": "Gifts",
@@ -184,6 +193,7 @@
 "tl": "Mga regalo",
 "id": "Hadiah",
 "ja": "ギフト",
+"ko": "선물",
 },
 "أثاث ومفروشات": {
 "en": "Furniture and home",
@@ -201,6 +211,7 @@
 "tl": "Muwebles at bahay",
 "id": "Mebel dan rumah",
 "ja": "家具・インテリア",
+"ko": "가구·인테리어",
 },
 "أجهزة منزلية": {
 "en": "Home appliances",
@@ -218,6 +229,7 @@
 "tl": "Gamit sa bahay",
 "id": "Peralatan rumah",
 "ja": "家電製品",
+"ko": "가전제품",
 },
 "عقارات": {
 "en": "Property",
@@ -235,6 +247,7 @@
 "tl": "Real estate",
 "id": "Properti",
 "ja": "不動産",
+"ko": "부동산",
 },
 "عدد ومعدات": {
 "en": "Tools and equipment",
@@ -252,6 +265,7 @@
 "tl": "Mga kagamitan at kasangkapan",
 "id": "Alat dan perlengkapan",
 "ja": "工具・機材",
+"ko": "공구·장비",
 },
 "رياضة ولياقة": {
 "en": "Sports and fitness",
@@ -269,6 +283,7 @@
 "tl": "Sports at fitness",
 "id": "Olahraga dan kebugaran",
 "ja": "スポーツ・フィットネス",
+"ko": "스포츠·피트니스",
 },
 "أطفال ومستلزمات بيبي": {
 "en": "Kids and baby",
@@ -286,6 +301,7 @@
 "tl": "Mga bata at sanggol",
 "id": "Anak dan bayi",
 "ja": "キッズ・ベビー",
+"ko": "유아·아동",
 },
 "كتب": {
 "en": "Books",
@@ -303,6 +319,7 @@
 "tl": "Mga libro",
 "id": "Buku",
 "ja": "本",
+"ko": "도서",
 },
 "حيوانات وطيور": {
 "en": "Animals and pets",
@@ -320,6 +337,7 @@
 "tl": "Mga alagang hayop",
 "id": "Hewan dan peliharaan",
 "ja": "動物・ペット",
+"ko": "동물·반려동물",
 },
 "خدمات": {
 "en": "Services",
@@ -337,6 +355,7 @@
 "tl": "Mga serbisyo",
 "id": "Jasa",
 "ja": "サービス",
+"ko": "서비스",
 },
 "أخرى": {
 "en": "Other",
@@ -354,6 +373,7 @@
 "tl": "Iba pa",
 "id": "Lainnya",
 "ja": "その他",
+"ko": "기타",
 },
 "اللينك ده انتهت صلاحيته أو اتستخدم قبل كده. اطلب لينك جديد من تحت.": {
 "en": "This link has expired or was already used. Request a new one below.",
@@ -371,6 +391,7 @@
 "tl": "Nag-expire na ang link na ito o nagamit na. Humingi ng bago sa ibaba.",
 "id": "Tautan ini sudah kedaluwarsa atau sudah dipakai. Minta yang baru di bawah.",
 "ja": "このリンクは期限切れか、すでに使用されています。下から新しいリンクをリクエストしてください。",
+"ko": "이 링크는 만료되었거나 이미 사용되었습니다. 아래에서 새 링크를 요청하세요.",
 },
 "اللينك مش شغال. جرّب تاني، أو اطلب لينك جديد من تحت.": {
 "en": "This link is not working. Try again, or request a new one below.",
@@ -388,6 +409,7 @@
 "tl": "Hindi gumagana ang link na ito. Subukan ulit, o humingi ng bago sa ibaba.",
 "id": "Tautan ini tidak berfungsi. Coba lagi, atau minta yang baru di bawah.",
 "ja": "このリンクは機能していません。もう一度お試しいただくか、下から新しいリンクをリクエストしてください。",
+"ko": "이 링크가 작동하지 않습니다. 다시 시도하거나 아래에서 새 링크를 요청하세요.",
 },
 "تعذّر تغيير كلمة السر.": {
 "en": "Could not change the password.",
@@ -405,6 +427,7 @@
 "tl": "Hindi nabago ang password.",
 "id": "Kata sandi tidak bisa diubah.",
 "ja": "パスワードを変更できませんでした。",
+"ko": "비밀번호를 변경하지 못했습니다.",
 },
 "معرفناش نحمّل الإعلانات. اتأكد من الاتصال وجرّب تاني.": {
 "en": "Could not load the listings. Check your connection and try again.",
@@ -422,6 +445,7 @@
 "tl": "Hindi na-load ang mga listing. Tingnan ang koneksyon at subukan ulit.",
 "id": "Iklan tidak bisa dimuat. Periksa koneksi dan coba lagi.",
 "ja": "広告を読み込めませんでした。接続を確認してもう一度お試しください。",
+"ko": "광고를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
 },
 "مفيش إعلانات": {
 "en": "No listings",
@@ -439,6 +463,7 @@
 "tl": "Walang listing",
 "id": "Belum ada iklan",
 "ja": "広告はありません",
+"ko": "광고가 없습니다",
 },
 "إعلان واحد": {
 "en": "1 listing",
@@ -456,6 +481,7 @@
 "tl": "1 listing",
 "id": "1 iklan",
 "ja": "広告1件",
+"ko": "광고 1개",
 },
 "إعلانين": {
 "en": "2 listings",
@@ -473,6 +499,7 @@
 "tl": "2 listing",
 "id": "2 iklan",
 "ja": "広告2件",
+"ko": "광고 2개",
 },
 " إعلانات": {
 "en": " listings",
@@ -490,6 +517,7 @@
 "tl": " listing",
 "id": " iklan",
 "ja": "件",
+"ko": "개",
 },
 " إعلان": {
 "en": " listing",
@@ -507,6 +535,7 @@
 "tl": " listing",
 "id": " iklan",
 "ja": "件",
+"ko": "개",
 },
 "السعر على السؤال": {
 "en": "Price on request",
@@ -524,6 +553,7 @@
 "tl": "Presyo kung tatanungin",
 "id": "Harga nego",
 "ja": "価格は応相談",
+"ko": "가격 문의",
 },
 "دلوقتي": {
 "en": "just now",
@@ -541,6 +571,7 @@
 "tl": "ngayon lang",
 "id": "baru saja",
 "ja": "たった今",
+"ko": "방금",
 },
 "قبل ": {
 "en": "",
@@ -574,6 +605,7 @@
 "tl": " oras ang nakalipas",
 "id": " jam lalu",
 "ja": "時間前",
+"ko": "시간 전",
 },
 "امبارح": {
 "en": "yesterday",
@@ -591,6 +623,7 @@
 "tl": "kahapon",
 "id": "kemarin",
 "ja": "昨日",
+"ko": "어제",
 },
 " يوم": {
 "en": "d ago",
@@ -608,6 +641,7 @@
 "tl": " araw ang nakalipas",
 "id": " hari lalu",
 "ja": "日前",
+"ko": "일 전",
 },
 "كل الدول": {
 "en": "All countries",
@@ -625,6 +659,7 @@
 "tl": "Lahat ng bansa",
 "id": "Semua negara",
 "ja": "すべての国",
+"ko": "모든 국가",
 },
 "اختار الدولة": {
 "en": "Choose a country",
@@ -642,6 +677,7 @@
 "tl": "Pumili ng bansa",
 "id": "Pilih negara",
 "ja": "国を選択",
+"ko": "국가 선택",
 },
 "بنحمّل…": {
 "en": "Loading…",
@@ -659,6 +695,7 @@
 "tl": "Naglo-load…",
 "id": "Memuat…",
 "ja": "読み込み中…",
+"ko": "불러오는 중…",
 },
 "بنحمّل الإعلانات…": {
 "en": "Loading listings…",
@@ -676,6 +713,7 @@
 "tl": "Naglo-load ng mga listing…",
 "id": "Memuat iklan…",
 "ja": "広告を読み込み中…",
+"ko": "광고를 불러오는 중…",
 },
 " على Global Market": {
 "en": " on Global Market",
@@ -693,6 +731,7 @@
 "tl": " sa Global Market",
 "id": " di Global Market",
 "ja": "（Global Market）",
+"ko": "(Global Market)",
 },
 "حصلت مشكلة": {
 "en": "Something went wrong",
@@ -710,6 +749,7 @@
 "tl": "May nangyaring mali",
 "id": "Ada yang salah",
 "ja": "問題が発生しました",
+"ko": "문제가 발생했습니다",
 },
 "جرّب تاني": {
 "en": "Try again",
@@ -727,6 +767,7 @@
 "tl": "Subukan ulit",
 "id": "Coba lagi",
 "ja": "もう一度試す",
+"ko": "다시 시도",
 },
 "مفيش إعلانات لسه": {
 "en": "No listings yet",
@@ -744,6 +785,7 @@
 "tl": "Wala pang listing",
 "id": "Belum ada iklan",
 "ja": "まだ広告がありません",
+"ko": "아직 광고가 없습니다",
 },
 "مفيش نتايج للفلتر ده": {
 "en": "No results for this filter",
@@ -761,6 +803,7 @@
 "tl": "Walang resulta sa filter na ito",
 "id": "Tidak ada hasil untuk filter ini",
 "ja": "この条件に一致する広告はありません",
+"ko": "이 조건에 맞는 광고가 없습니다",
 },
 "كن أول واحد ينشر. إعلانك بيظهر لكل اللي يفتح اللينك.": {
 "en": "Be the first to post. Your listing is visible to everyone who opens the link.",
@@ -778,6 +821,7 @@
 "tl": "Ikaw ang maunang mag-post. Makikita ng lahat ng nagbukas ng link ang listing mo.",
 "id": "Jadilah yang pertama memasang. Iklan Anda terlihat oleh siapa pun yang membuka tautan.",
 "ja": "最初の出品者になりましょう。あなたの広告はリンクを開いた全員に表示されます。",
+"ko": "첫 번째 판매자가 되어 보세요. 링크를 연 모든 사람에게 광고가 표시됩니다.",
 },
 "جرّب فئة تانية، أو امسح الفلاتر.": {
 "en": "Try another category, or clear the filters.",
@@ -795,6 +839,7 @@
 "tl": "Subukan ang ibang kategorya, o i-clear ang mga filter.",
 "id": "Coba kategori lain, atau hapus filter.",
 "ja": "別のカテゴリーを試すか、フィルターを解除してください。",
+"ko": "다른 카테고리를 선택하거나 필터를 해제하세요.",
 },
 "انشر إعلان": {
 "en": "Post a listing",
@@ -812,6 +857,7 @@
 "tl": "Mag-post ng listing",
 "id": "Pasang iklan",
 "ja": "広告を出す",
+"ko": "광고 올리기",
 },
 "رجوع للتصفح": {
 "en": "Back to browsing",
@@ -829,6 +875,7 @@
 "tl": "Bumalik sa pag-browse",
 "id": "Kembali menjelajah",
 "ja": "閲覧に戻る",
+"ko": "둘러보기로 돌아가기",
 },
 "البايع مسابش رقم صالح.": {
 "en": "The seller did not leave a valid number.",
@@ -846,6 +893,7 @@
 "tl": "Walang valid na numero ang iniwan ng nagbebenta.",
 "id": "Penjual tidak meninggalkan nomor yang valid.",
 "ja": "売り手は有効な番号を登録していません。",
+"ko": "판매자가 유효한 번호를 등록하지 않았습니다.",
 },
 "البايع مبيّنش رقمه هنا. راسله على واتساب.": {
 "en": "The seller did not show their number here. Message them on WhatsApp.",
@@ -863,6 +911,7 @@
 "tl": "Hindi ipinakita ng nagbebenta ang numero niya dito. I-message siya sa WhatsApp.",
 "id": "Penjual tidak menampilkan nomornya di sini. Kirimi dia pesan di WhatsApp.",
 "ja": "売り手はここに番号を表示していません。WhatsAppで連絡してください。",
+"ko": "판매자가 번호를 표시하지 않았습니다. WhatsApp으로 연락하세요.",
 },
 "راسل على واتساب": {
 "en": "Message on WhatsApp",
@@ -880,6 +929,7 @@
 "tl": "I-message sa WhatsApp",
 "id": "Kirim pesan di WhatsApp",
 "ja": "WhatsAppでメッセージ",
+"ko": "WhatsApp으로 메시지",
 },
 "اتصل": {
 "en": "Call",
@@ -897,6 +947,7 @@
 "tl": "Tumawag",
 "id": "Telepon",
 "ja": "電話",
+"ko": "전화",
 },
 "واتساب": {
 "en": "WhatsApp",
@@ -914,6 +965,7 @@
 "tl": "WhatsApp",
 "id": "WhatsApp",
 "ja": "WhatsApp",
+"ko": "WhatsApp",
 },
 "ده إعلانك.": {
 "en": "This is your listing.",
@@ -931,6 +983,7 @@
 "tl": "Listing mo ito.",
 "id": "Ini iklan Anda.",
 "ja": "これはあなたの広告です。",
+"ko": "내 광고입니다.",
 },
 "احذف الإعلان": {
 "en": "Delete listing",
@@ -948,6 +1001,7 @@
 "tl": "Burahin ang listing",
 "id": "Hapus iklan",
 "ja": "広告を削除",
+"ko": "광고 삭제",
 },
 "بنحذف…": {
 "en": "Deleting…",
@@ -965,6 +1019,7 @@
 "tl": "Binubura…",
 "id": "Menghapus…",
 "ja": "削除中…",
+"ko": "삭제 중…",
 },
 "معرفناش نحذف دلوقتي. جرّب تاني.": {
 "en": "Could not delete right now. Try again.",
@@ -982,6 +1037,7 @@
 "tl": "Hindi nabura ngayon. Subukan ulit.",
 "id": "Tidak bisa menghapus sekarang. Coba lagi.",
 "ja": "今は削除できません。もう一度お試しください。",
+"ko": "지금은 삭제할 수 없습니다. 다시 시도하세요.",
 },
 "بلّغ عن الإعلان": {
 "en": "Report listing",
@@ -999,6 +1055,7 @@
 "tl": "I-report ang listing",
 "id": "Laporkan iklan",
 "ja": "広告を報告",
+"ko": "광고 신고",
 },
 "بنبعت…": {
 "en": "Sending…",
@@ -1016,6 +1073,7 @@
 "tl": "Ipinapadala…",
 "id": "Mengirim…",
 "ja": "送信中…",
+"ko": "전송 중…",
 },
 "شكرًا، الإعلان اتبلّغ عنه للمراجعة.": {
 "en": "Thanks, the listing was reported for review.",
@@ -1033,6 +1091,7 @@
 "tl": "Salamat, naipadala na ang listing para suriin.",
 "id": "Terima kasih, iklan sudah dilaporkan untuk ditinjau.",
 "ja": "ありがとうございます。広告は審査のために報告されました。",
+"ko": "감사합니다. 광고가 검토를 위해 신고되었습니다.",
 },
 "معرفناش نبعت البلاغ. جرّب تاني.": {
 "en": "Could not send the report. Try again.",
@@ -1050,6 +1109,7 @@
 "tl": "Hindi naipadala ang report. Subukan ulit.",
 "id": "Laporan tidak bisa dikirim. Coba lagi.",
 "ja": "報告を送信できませんでした。もう一度お試しください。",
+"ko": "신고를 보내지 못했습니다. 다시 시도하세요.",
 },
 "الاتفاق والدفع بين البايع والمشتري على طول. المنصة بتاخد عمولتها بعد ما الصفقة تتم.": {
 "en": "The deal and the payment happen directly between buyer and seller. No commission from anyone.",
@@ -1067,6 +1127,7 @@
 "tl": "Ang usapan at bayad ay direkta sa pagitan ng bumibili at nagbebenta. Walang komisyon mula sa kahit kanino.",
 "id": "Kesepakatan dan pembayaran langsung antara pembeli dan penjual. Tidak ada komisi dari siapa pun.",
 "ja": "取引と支払いは買い手と売り手の間で直接行われます。手数料は誰からもかかりません。",
+"ko": "거래와 결제는 구매자와 판매자 사이에서 직접 이루어집니다. 누구에게도 수수료가 없습니다.",
 },
 "لسه منشرتش حاجة.": {
 "en": "You have not posted anything yet.",
@@ -1084,6 +1145,7 @@
 "tl": "Wala ka pang nai-post.",
 "id": "Anda belum memasang apa pun.",
 "ja": "まだ何も出品していません。",
+"ko": "아직 아무것도 올리지 않았습니다.",
 },
 "سجّل دخول عشان تشوف إعلاناتك وتديرها.": {
 "en": "Sign in to see and manage your listings.",
@@ -1101,6 +1163,7 @@
 "tl": "Mag-sign in para makita at mapamahalaan ang mga listing mo.",
 "id": "Masuk untuk melihat dan mengelola iklan Anda.",
 "ja": "サインインすると広告の確認と管理ができます。",
+"ko": "로그인하면 광고를 확인하고 관리할 수 있습니다.",
 },
 "اختار صورة": {
 "en": "Choose a photo",
@@ -1118,6 +1181,7 @@
 "tl": "Pumili ng larawan",
 "id": "Pilih foto",
 "ja": "写真を選択",
+"ko": "사진 선택",
 },
 "الصورة اللي اخترتها": {
 "en": "Your chosen photo",
@@ -1135,6 +1199,7 @@
 "tl": "Ang pinili mong larawan",
 "id": "Foto pilihan Anda",
 "ja": "選択した写真",
+"ko": "선택한 사진",
 },
 "شيل الصورة": {
 "en": "Remove photo",
@@ -1152,6 +1217,7 @@
 "tl": "Alisin ang larawan",
 "id": "Hapus foto",
 "ja": "写真を削除",
+"ko": "사진 삭제",
 },
 "اكتب اللي بتبيعه.": {
 "en": "Describe what you are selling.",
@@ -1169,6 +1235,7 @@
 "tl": "Ilarawan kung ano ang ibinebenta mo.",
 "id": "Jelaskan apa yang Anda jual.",
 "ja": "販売する商品を説明してください。",
+"ko": "판매할 물건을 설명하세요.",
 },
 "اكتب المدينة.": {
 "en": "Enter the city.",
@@ -1186,6 +1253,7 @@
 "tl": "Ilagay ang lungsod.",
 "id": "Tulis kota.",
 "ja": "都市を入力してください。",
+"ko": "도시를 입력하세요.",
 },
 "اكتب رقم موبايل مع كود الدولة.": {
 "en": "Enter a mobile number with the country code.",
@@ -1203,6 +1271,7 @@
 "tl": "Ilagay ang numero ng cellphone kasama ang country code.",
 "id": "Tulis nomor ponsel dengan kode negara.",
 "ja": "国番号付きの携帯番号を入力してください。",
+"ko": "국가 코드가 포함된 휴대폰 번호를 입력하세요.",
 },
 "اختار الفئة.": {
 "en": "Choose a category.",
@@ -1220,6 +1289,7 @@
 "tl": "Pumili ng kategorya.",
 "id": "Pilih kategori.",
 "ja": "カテゴリーを選択してください。",
+"ko": "카테고리를 선택하세요.",
 },
 "اختار الدولة.": {
 "en": "Choose a country.",
@@ -1237,6 +1307,7 @@
 "tl": "Pumili ng bansa.",
 "id": "Pilih negara.",
 "ja": "国を選択してください。",
+"ko": "국가를 선택하세요.",
 },
 "سجّل دخول عشان تنشر إعلان.": {
 "en": "Sign in to post a listing.",
@@ -1254,6 +1325,7 @@
 "tl": "Mag-sign in para makapag-post ng listing.",
 "id": "Masuk untuk memasang iklan.",
 "ja": "サインインして広告を出してください。",
+"ko": "로그인하고 광고를 올리세요.",
 },
 "بننشر…": {
 "en": "Posting…",
@@ -1271,6 +1343,7 @@
 "tl": "Nagpo-post…",
 "id": "Memasang…",
 "ja": "出品中…",
+"ko": "올리는 중…",
 },
 "وصلت لحد ١٠ إعلانات في اليوم. جرّب بكرة.": {
 "en": "You have reached 10 listings today. Try again tomorrow.",
@@ -1288,6 +1361,7 @@
 "tl": "Umabot ka na sa 10 listing ngayong araw. Subukan bukas.",
 "id": "Anda sudah mencapai 10 iklan hari ini. Coba lagi besok.",
 "ja": "本日の出品上限（10件）に達しました。明日もう一度お試しください。",
+"ko": "오늘 광고 한도(10개)에 도달했습니다. 내일 다시 시도하세요.",
 },
 "معرفناش ننشر. اتأكد من الاتصال وجرّب تاني.": {
 "en": "Could not post. Check your connection and try again.",
@@ -1305,6 +1379,7 @@
 "tl": "Hindi na-post. Tingnan ang koneksyon at subukan ulit.",
 "id": "Tidak bisa memasang. Periksa koneksi dan coba lagi.",
 "ja": "出品できませんでした。接続を確認してもう一度お試しください。",
+"ko": "올리지 못했습니다. 연결을 확인하고 다시 시도하세요.",
 },
 "الإيميل أو كلمة السر غير صحيحة، أو الحساب لسه مش موجود. لو معندكش حساب اضغط «اعمل حساب جديد».": {
 "en": "The email or password is wrong, or the account does not exist yet. If you have no account, tap Create account.",
@@ -1322,6 +1397,7 @@
 "tl": "Mali ang email o password, o wala pa ang account. Kung wala kang account, i-tap ang Gumawa ng account.",
 "id": "Email atau kata sandi salah, atau akunnya belum ada. Kalau belum punya akun, ketuk Buat akun.",
 "ja": "メールアドレスかパスワードが違うか、アカウントがまだありません。アカウントがない場合は「アカウント作成」をタップしてください。",
+"ko": "이메일이나 비밀번호가 틀렸거나 계정이 없습니다. 계정이 없으면 '계정 만들기'를 누르세요.",
 },
 "لازم تأكد بريدك الأول من الرسالة اللي وصلك، وبعدين سجّل دخول.": {
 "en": "Confirm your email from the message you received, then sign in.",
@@ -1339,6 +1415,7 @@
 "tl": "Kumpirmahin muna ang email mo mula sa mensaheng natanggap, tapos mag-sign in.",
 "id": "Konfirmasi dulu email Anda dari pesan yang masuk, lalu masuk.",
 "ja": "受信したメッセージからメールを確認してから、サインインしてください。",
+"ko": "받은 메시지에서 이메일을 확인한 후 로그인하세요.",
 },
 "البريد ده معمول بيه حساب بالفعل. سجّل دخول بدل ما تعمل حساب جديد.": {
 "en": "This email already has an account. Sign in instead of creating a new one.",
@@ -1356,6 +1433,7 @@
 "tl": "May account na ang email na ito. Mag-sign in sa halip na gumawa ng bago.",
 "id": "Email ini sudah punya akun. Masuk saja, tidak perlu membuat akun baru.",
 "ja": "このメールにはすでにアカウントがあります。新規作成ではなくサインインしてください。",
+"ko": "이 이메일은 이미 계정이 있습니다. 새로 만들지 말고 로그인하세요.",
 },
 "في مشكلة في الاتصال. جرّب تاني.": {
 "en": "There is a connection problem. Try again.",
@@ -1373,6 +1451,7 @@
 "tl": "May problema sa koneksyon. Subukan ulit.",
 "id": "Ada masalah koneksi. Coba lagi.",
 "ja": "接続に問題があります。もう一度お試しください。",
+"ko": "연결에 문제가 있습니다. 다시 시도하세요.",
 },
 "استنى دقيقة كده وبعدين اضغط تاني.": {
 "en": "Wait a minute, then tap again.",
@@ -1390,6 +1469,7 @@
 "tl": "Maghintay ng isang minuto, tapos i-tap ulit.",
 "id": "Tunggu satu menit, lalu ketuk lagi.",
 "ja": "1分待ってからもう一度タップしてください。",
+"ko": "1분 후에 다시 눌러 주세요.",
 },
 "بعتنالك رسايل كتير في وقت قصير. استنى شوية (ساعة تقريبًا) وجرّب تاني.": {
 "en": "Too many messages sent recently. Wait about an hour and try again.",
@@ -1407,6 +1487,7 @@
 "tl": "Masyadong maraming mensaheng naipadala kamakailan. Maghintay ng mga isang oras at subukan ulit.",
 "id": "Terlalu banyak pesan dikirim dalam waktu singkat. Tunggu sekitar satu jam dan coba lagi.",
 "ja": "短時間に送信しすぎました。1時間ほど待ってからもう一度お試しください。",
+"ko": "최근에 너무 많이 보냈습니다. 약 1시간 후에 다시 시도하세요.",
 },
 "كلمة السر ضعيفة. اكتب ٦ حروف على الأقل، ويستحسن حروف وأرقام.": {
 "en": "Weak password. Use at least 6 characters, ideally letters and numbers.",
@@ -1424,6 +1505,7 @@
 "tl": "Mahinang password. Gumamit ng hindi bababa sa 6 na karakter, mas mabuti may titik at numero.",
 "id": "Kata sandi lemah. Pakai minimal 6 karakter, sebaiknya huruf dan angka.",
 "ja": "パスワードが弱すぎます。6文字以上、できれば英数字を組み合わせてください。",
+"ko": "비밀번호가 너무 약합니다. 6자 이상, 가능하면 문자와 숫자를 함께 사용하세요.",
 },
 "الكود مش صح أو انتهت صلاحيته. اضغط «ادخل بلينك على الإيميل» تاني وخد الكود الجديد.": {
 "en": "The code is wrong or expired. Tap Get a sign-in link by email again for a new one.",
@@ -1441,6 +1523,7 @@
 "tl": "Mali o nag-expire ang code. I-tap ulit ang Kumuha ng sign-in link sa email para sa bago.",
 "id": "Kodenya salah atau sudah kedaluwarsa. Ketuk lagi Kirim tautan masuk lewat email untuk kode baru.",
 "ja": "コードが違うか期限切れです。「メールのリンクでサインイン」をタップして新しいコードを取得してください。",
+"ko": "코드가 틀렸거나 만료되었습니다. '이메일 링크로 로그인'을 눌러 새 코드를 받으세요.",
 },
 "مفيش حساب بالبريد ده. اضغط «اعمل حساب جديد» الأول.": {
 "en": "No account with this email. Tap Create account first.",
@@ -1458,6 +1541,7 @@
 "tl": "Walang account sa email na ito. I-tap muna ang Gumawa ng account.",
 "id": "Tidak ada akun dengan email ini. Ketuk dulu Buat akun.",
 "ja": "このメールのアカウントはありません。先に「アカウント作成」をタップしてください。",
+"ko": "이 이메일의 계정이 없습니다. 먼저 '계정 만들기'를 누르세요.",
 },
 "معرفناش نسجّل دخولك.": {
 "en": "Could not sign you in.",
@@ -1475,6 +1559,7 @@
 "tl": "Hindi ka na-sign in.",
 "id": "Tidak bisa masuk.",
 "ja": "サインインできませんでした。",
+"ko": "로그인하지 못했습니다.",
 },
 "مسجّل دخول": {
 "en": "Signed in",
@@ -1492,6 +1577,7 @@
 "tl": "Naka-sign in",
 "id": "Sudah masuk",
 "ja": "サインイン済み",
+"ko": "로그인됨",
 },
 "تسجيل خروج": {
 "en": "Sign out",
@@ -1509,6 +1595,7 @@
 "tl": "Mag-sign out",
 "id": "Keluar",
 "ja": "サインアウト",
+"ko": "로그아웃",
 },
 "التصفح مفتوح للكل. سجّل دخول عشان تنشر.": {
 "en": "Browsing is open to everyone. Sign in to post.",
@@ -1526,6 +1613,7 @@
 "tl": "Bukas sa lahat ang pag-browse. Mag-sign in para makapag-post.",
 "id": "Menjelajah terbuka untuk semua. Masuk untuk memasang iklan.",
 "ja": "閲覧は誰でもできます。出品するにはサインインしてください。",
+"ko": "둘러보기는 누구나 가능합니다. 광고를 올리려면 로그인하세요.",
 },
 "تسجيل الدخول": {
 "en": "Sign in",
@@ -1543,6 +1631,7 @@
 "tl": "Mag-sign in",
 "id": "Masuk",
 "ja": "サインイン",
+"ko": "로그인",
 },
 "انت مسجّل دخول": {
 "en": "You are signed in",
@@ -1560,6 +1649,7 @@
 "tl": "Naka-sign in ka",
 "id": "Anda sudah masuk",
 "ja": "サインインしています",
+"ko": "로그인되어 있습니다",
 },
 "مسجّل دخول بـ ": {
 "en": "Signed in as ",
@@ -1577,6 +1667,7 @@
 "tl": "Naka-sign in bilang ",
 "id": "Masuk sebagai ",
 "ja": "次のアカウントでサインイン中: ",
+"ko": "로그인 계정: ",
 },
 "حسابك": {
 "en": "your account",
@@ -1594,6 +1685,7 @@
 "tl": "ang account mo",
 "id": "akun Anda",
 "ja": "あなたのアカウント",
+"ko": "내 계정",
 },
 ". إعلاناتك في تاب إعلاناتي، وانت الوحيد اللي تقدر تحذفها.": {
 "en": ". Your listings are under My listings, and only you can delete them.",
@@ -1611,6 +1703,7 @@
 "tl": ". Nasa Aking mga listing ang mga listing mo, at ikaw lang ang makakabura nito.",
 "id": ". Iklan Anda ada di Iklan saya, dan hanya Anda yang bisa menghapusnya.",
 "ja": "。広告は「マイ広告」にあり、削除できるのはあなただけです。",
+"ko": ". 광고는 '내 광고'에 있으며 삭제는 본인만 할 수 있습니다.",
 },
 "إعلاناتي": {
 "en": "My listings",
@@ -1628,6 +1721,7 @@
 "tl": "Aking mga listing",
 "id": "Iklan saya",
 "ja": "マイ広告",
+"ko": "내 광고",
 },
 "إنشاء حساب": {
 "en": "Create account",
@@ -1645,6 +1739,7 @@
 "tl": "Gumawa ng account",
 "id": "Buat akun",
 "ja": "アカウント作成",
+"ko": "계정 만들기",
 },
 "الحساب محتاجينه بس عشان تنشر إعلان أو تحذفه. التصفح والتواصل مع البايع شغالين من غير حساب.": {
 "en": "You only need an account to post or delete a listing. Browsing and contacting sellers work without one.",
@@ -1662,6 +1757,7 @@
 "tl": "Kailangan lang ng account para makapag-post o makabura ng listing. Gumagana ang pag-browse at pakikipag-ugnayan sa nagbebenta kahit walang account.",
 "id": "Akun hanya perlu untuk memasang atau menghapus iklan. Menjelajah dan menghubungi penjual berjalan tanpa akun.",
 "ja": "アカウントが必要なのは出品や削除のときだけです。閲覧と売り手への連絡はアカウントなしでできます。",
+"ko": "계정은 광고를 올리거나 삭제할 때만 필요합니다. 둘러보기와 판매자 연락은 계정 없이 가능합니다.",
 },
 "بريدك الإلكتروني": {
 "en": "Your email",
@@ -1679,6 +1775,7 @@
 "tl": "Ang email mo",
 "id": "Email Anda",
 "ja": "メールアドレス",
+"ko": "이메일",
 },
 "كلمة السر، ٦ حروف على الأقل": {
 "en": "Password, at least 6 characters",
@@ -1696,6 +1793,7 @@
 "tl": "Password, hindi bababa sa 6 na karakter",
 "id": "Kata sandi, minimal 6 karakter",
 "ja": "パスワード（6文字以上）",
+"ko": "비밀번호(6자 이상)",
 },
 "عندي حساب بالفعل": {
 "en": "I already have an account",
@@ -1713,6 +1811,7 @@
 "tl": "May account na ako",
 "id": "Saya sudah punya akun",
 "ja": "すでにアカウントを持っています",
+"ko": "이미 계정이 있습니다",
 },
 "اعمل حساب جديد": {
 "en": "Create an account",
@@ -1730,6 +1829,7 @@
 "tl": "Gumawa ng account",
 "id": "Buat akun",
 "ja": "アカウントを作成",
+"ko": "계정 만들기",
 },
 "اكتب بريدك الإلكتروني الأول.": {
 "en": "Enter your email first.",
@@ -1747,6 +1847,7 @@
 "tl": "Ilagay muna ang email mo.",
 "id": "Tulis email Anda dulu.",
 "ja": "先にメールアドレスを入力してください。",
+"ko": "먼저 이메일을 입력하세요.",
 },
 "كلمة السر لازم ٦ حروف على الأقل.": {
 "en": "The password must be at least 6 characters.",
@@ -1764,6 +1865,7 @@
 "tl": "Dapat hindi bababa sa 6 na karakter ang password.",
 "id": "Kata sandi harus minimal 6 karakter.",
 "ja": "パスワードは6文字以上にしてください。",
+"ko": "비밀번호는 6자 이상이어야 합니다.",
 },
 "بنعمل الحساب…": {
 "en": "Creating the account…",
@@ -1781,6 +1883,7 @@
 "tl": "Ginagawa ang account…",
 "id": "Membuat akun…",
 "ja": "アカウントを作成中…",
+"ko": "계정을 만드는 중…",
 },
 "بنسجّل الدخول…": {
 "en": "Signing in…",
@@ -1798,6 +1901,7 @@
 "tl": "Nag-sign in…",
 "id": "Sedang masuk…",
 "ja": "サインイン中…",
+"ko": "로그인 중…",
 },
 "لو الرسالة فيها كود ٦ أرقام، اكتبه هنا وهتدخل على طول من غير ما تسيب الصفحة:": {
 "en": "If the message has a 6-digit code, enter it here to sign in without leaving the page:",
@@ -1815,6 +1919,7 @@
 "tl": "Kung may 6-digit na code ang mensahe, ilagay ito dito at makakapasok ka nang hindi lumalabas sa page:",
 "id": "Kalau pesannya berisi kode 6 angka, tulis di sini dan Anda langsung masuk tanpa meninggalkan halaman:",
 "ja": "メッセージに6桁のコードがある場合は、ここに入力するとページを離れずにサインインできます:",
+"ko": "메시지에 6자리 코드가 있으면 여기에 입력해 페이지를 떠나지 않고 로그인하세요:",
 },
 "الكود: ٦ أرقام": {
 "en": "Code: 6 digits",
@@ -1832,6 +1937,7 @@
 "tl": "Code: 6 digit",
 "id": "Kode: 6 angka",
 "ja": "コード: 6桁",
+"ko": "코드: 6자리",
 },
 "ادخل بالكود": {
 "en": "Sign in with the code",
@@ -1849,6 +1955,7 @@
 "tl": "Pumasok gamit ang code",
 "id": "Masuk dengan kode",
 "ja": "コードでサインイン",
+"ko": "코드로 로그인",
 },
 "ادخل بلينك على الإيميل": {
 "en": "Sign in with an email link",
@@ -1866,6 +1973,7 @@
 "tl": "Kumuha ng sign-in link sa email",
 "id": "Kirim tautan masuk lewat email",
 "ja": "メールのリンクでサインイン",
+"ko": "이메일 링크로 로그인",
 },
 "اكتب بريدك الإلكتروني فوق الأول، وبعدين اضغط «ادخل بلينك على الإيميل».": {
 "en": "Enter your email above first, then tap Sign in with an email link.",
@@ -1883,6 +1991,7 @@
 "tl": "Ilagay muna ang email mo sa itaas, tapos i-tap ang Kumuha ng sign-in link sa email.",
 "id": "Tulis email Anda di atas dulu, lalu ketuk Kirim tautan masuk lewat email.",
 "ja": "先に上の欄にメールアドレスを入力してから、「メールのリンクでサインイン」をタップしてください。",
+"ko": "먼저 위에 이메일을 입력한 뒤 '이메일 링크로 로그인'을 누르세요.",
 },
 "بنبعت اللينك…": {
 "en": "Sending the link…",
@@ -1900,6 +2009,7 @@
 "tl": "Ipinapadala ang link…",
 "id": "Mengirim tautan…",
 "ja": "リンクを送信中…",
+"ko": "링크를 보내는 중…",
 },
 "بعتنالك لينك دخول على ": {
 "en": "We sent a sign-in link to ",
@@ -1917,6 +2027,7 @@
 "tl": "Nagpadala kami ng sign-in link sa ",
 "id": "Kami mengirim tautan masuk ke ",
 "ja": "サインイン用のリンクを送信しました: ",
+"ko": "로그인 링크를 보냈습니다: ",
 },
 ". افتح البريد (وكمان مجلد السبام): اضغط اللينك، أو اكتب الكود اللي في الرسالة تحت.": {
 "en": ". Open your email (and the spam folder): tap the link, or enter the code from the message below.",
@@ -1934,6 +2045,7 @@
 "tl": ". Buksan ang email mo (pati spam folder): i-tap ang link, o ilagay sa ibaba ang code mula sa mensahe.",
 "id": ". Buka email Anda (dan folder spam): ketuk tautannya, atau tulis kode dari pesan di bawah.",
 "ja": "。メール（迷惑メールフォルダも）を開いて、リンクをタップするか、メッセージのコードを下に入力してください。",
+"ko": ". 이메일(스팸함 포함)을 열어 링크를 누르거나, 아래에 메시지의 코드를 입력하세요.",
 },
 "اضغط «ادخل بلينك على الإيميل» الأول عشان نبعتلك الكود.": {
 "en": "Tap Sign in with an email link first so we can send you a code.",
@@ -1951,6 +2063,7 @@
 "tl": "I-tap muna ang Kumuha ng sign-in link sa email para makapagpadala kami ng code.",
 "id": "Ketuk dulu Kirim tautan masuk lewat email supaya kami bisa mengirim kode.",
 "ja": "先に「メールのリンクでサインイン」をタップすると、コードを送信できます。",
+"ko": "먼저 '이메일 링크로 로그인'을 눌러야 코드를 보낼 수 있습니다.",
 },
 "اكتب الكود اللي في الرسالة (٦ أرقام).": {
 "en": "Enter the code from the message (6 digits).",
@@ -1968,6 +2081,7 @@
 "tl": "Ilagay ang code mula sa mensahe (6 digit).",
 "id": "Tulis kode dari pesan (6 angka).",
 "ja": "メッセージのコード（6桁）を入力してください。",
+"ko": "메시지의 코드(6자리)를 입력하세요.",
 },
 "بنتحقق من الكود…": {
 "en": "Checking the code…",
@@ -1985,6 +2099,7 @@
 "tl": "Sinusuri ang code…",
 "id": "Memeriksa kode…",
 "ja": "コードを確認中…",
+"ko": "코드를 확인하는 중…",
 },
 "الكود مش صح أو انتهت صلاحيته.": {
 "en": "The code is wrong or expired.",
@@ -2002,6 +2117,7 @@
 "tl": "Mali o nag-expire ang code.",
 "id": "Kodenya salah atau sudah kedaluwarsa.",
 "ja": "コードが違うか期限切れです。",
+"ko": "코드가 틀렸거나 만료되었습니다.",
 },
 "نسيت كلمة السر؟": {
 "en": "Forgot password?",
@@ -2019,6 +2135,7 @@
 "tl": "Nakalimutan ang password?",
 "id": "Lupa kata sandi?",
 "ja": "パスワードをお忘れですか？",
+"ko": "비밀번호를 잊으셨나요?",
 },
 "اكتب بريدك الإلكتروني فوق الأول، وبعدين اضغط «نسيت كلمة السر؟».": {
 "en": "Enter your email above first, then tap Forgot password?.",
@@ -2036,6 +2153,7 @@
 "tl": "Ilagay muna ang email mo sa itaas, tapos i-tap ang Nakalimutan ang password?.",
 "id": "Tulis email Anda di atas dulu, lalu ketuk Lupa kata sandi?.",
 "ja": "先に上の欄にメールアドレスを入力してから、「パスワードをお忘れですか？」をタップしてください。",
+"ko": "먼저 위에 이메일을 입력한 뒤 '비밀번호를 잊으셨나요?'를 누르세요.",
 },
 "بنبعت لينك تغيير كلمة السر…": {
 "en": "Sending the password reset link…",
@@ -2053,6 +2171,7 @@
 "tl": "Ipinapadala ang link para palitan ang password…",
 "id": "Mengirim tautan ganti kata sandi…",
 "ja": "パスワード再設定リンクを送信中…",
+"ko": "비밀번호 재설정 링크를 보내는 중…",
 },
 "بعتنالك لينك على ": {
 "en": "We sent a link to ",
@@ -2070,6 +2189,7 @@
 "tl": "Nagpadala kami ng link sa ",
 "id": "Kami mengirim tautan ke ",
 "ja": "リンクを送信しました: ",
+"ko": "링크를 보냈습니다: ",
 },
 " تغيّر منه كلمة السر. بص في البريد (وكمان مجلد السبام) واضغط اللينك.": {
 "en": " to change your password. Check your email (and spam) and tap the link.",
@@ -2087,6 +2207,7 @@
 "tl": " para palitan ang password mo. Tingnan ang email mo (at spam) at i-tap ang link.",
 "id": " untuk mengganti kata sandi Anda. Lihat email Anda (dan spam) lalu ketuk tautannya.",
 "ja": "（パスワード変更用）。メール（迷惑メールも）を確認してリンクをタップしてください。",
+"ko": "(비밀번호 변경용). 이메일(스팸함 포함)을 확인하고 링크를 누르세요.",
 },
 "افتح بريدك واكّد الحساب": {
 "en": "Open your email and confirm the account",
@@ -2104,6 +2225,7 @@
 "tl": "Buksan ang email mo at kumpirmahin ang account",
 "id": "Buka email Anda dan konfirmasi akun",
 "ja": "メールを開いてアカウントを確認してください",
+"ko": "이메일을 열어 계정을 확인하세요",
 },
 "حسابك اتعمل. بعتنالك رسالة تأكيد على ": {
 "en": "Your account was created. We sent a confirmation message to ",
@@ -2121,6 +2243,7 @@
 "tl": "Nagawa na ang account mo. Nagpadala kami ng kumpirmasyon sa ",
 "id": "Akun Anda sudah dibuat. Kami mengirim pesan konfirmasi ke ",
 "ja": "アカウントを作成しました。確認メッセージを送信しました: ",
+"ko": "계정이 만들어졌습니다. 확인 메시지를 보냈습니다: ",
 },
 "— اضغط اللينك اللي جواها وانت هتلاقي نفسك مسجّل دخول على طول. لو مش لاقيها، بص في مجلد السبام.": {
 "en": "— tap the link inside and you will be signed in right away. If you cannot find it, check the spam folder.",
@@ -2138,6 +2261,7 @@
 "tl": ". I-tap ang link sa loob at agad kang makakapasok. Kung hindi mo makita, tingnan ang spam folder.",
 "id": ". Ketuk tautan di dalamnya dan Anda langsung masuk. Kalau tidak ketemu, lihat folder spam.",
 "ja": "。中のリンクをタップするとすぐにサインインされます。見つからない場合は迷惑メールフォルダを確認してください。",
+"ko": ". 안의 링크를 누르면 바로 로그인됩니다. 찾을 수 없으면 스팸함을 확인하세요.",
 },
 "ابعت الرسالة تاني": {
 "en": "Resend the message",
@@ -2155,6 +2279,7 @@
 "tl": "Ipadala ulit ang mensahe",
 "id": "Kirim ulang pesannya",
 "ja": "メッセージを再送",
+"ko": "메시지 다시 보내기",
 },
 "بعتناها تاني على ": {
 "en": "Sent again to ",
@@ -2172,6 +2297,7 @@
 "tl": "Naipadala ulit sa ",
 "id": "Dikirim ulang ke ",
 "ja": "再送しました: ",
+"ko": "다시 보냈습니다: ",
 },
 "أنا أكّدت، سجّل دخول": {
 "en": "I confirmed, sign in",
@@ -2189,6 +2315,7 @@
 "tl": "Nakumpirma ko na, mag-sign in",
 "id": "Saya sudah konfirmasi, masuk",
 "ja": "確認しました、サインインする",
+"ko": "확인했습니다, 로그인",
 },
 "كلمة سر جديدة": {
 "en": "New password",
@@ -2206,6 +2333,7 @@
 "tl": "Bagong password",
 "id": "Kata sandi baru",
 "ja": "新しいパスワード",
+"ko": "새 비밀번호",
 },
 "اكتب كلمة السر الجديدة مرتين، وبعد كده تقدر تسجّل دخول بيها على طول.": {
 "en": "Enter the new password twice, then you can sign in with it right away.",
@@ -2223,6 +2351,7 @@
 "tl": "Ilagay ang bagong password nang dalawang beses, tapos makakapasok ka agad gamit ito.",
 "id": "Tulis kata sandi baru dua kali, lalu Anda bisa langsung masuk dengannya.",
 "ja": "新しいパスワードを2回入力すると、すぐにそのパスワードでサインインできます。",
+"ko": "새 비밀번호를 두 번 입력하면 바로 그 비밀번호로 로그인할 수 있습니다.",
 },
 "كلمة السر الجديدة، ٦ حروف على الأقل": {
 "en": "New password, at least 6 characters",
@@ -2240,6 +2369,7 @@
 "tl": "Bagong password, hindi bababa sa 6 na karakter",
 "id": "Kata sandi baru, minimal 6 karakter",
 "ja": "新しいパスワード（6文字以上）",
+"ko": "새 비밀번호(6자 이상)",
 },
 "اكتبها تاني": {
 "en": "Type it again",
@@ -2257,6 +2387,7 @@
 "tl": "Ilagay ulit",
 "id": "Tulis lagi",
 "ja": "もう一度入力",
+"ko": "다시 입력",
 },
 "احفظ كلمة السر": {
 "en": "Save the password",
@@ -2274,6 +2405,7 @@
 "tl": "I-save ang password",
 "id": "Simpan kata sandi",
 "ja": "パスワードを保存",
+"ko": "비밀번호 저장",
 },
 "الكلمتين مش زي بعض. اكتبهم تاني.": {
 "en": "The two do not match. Type them again.",
@@ -2291,6 +2423,7 @@
 "tl": "Hindi magkatugma ang dalawa. Ilagay ulit.",
 "id": "Keduanya tidak sama. Tulis lagi.",
 "ja": "一致しません。もう一度入力してください。",
+"ko": "일치하지 않습니다. 다시 입력하세요.",
 },
 "بنحفظ…": {
 "en": "Saving…",
@@ -2308,6 +2441,7 @@
 "tl": "Sine-save…",
 "id": "Menyimpan…",
 "ja": "保存中…",
+"ko": "저장 중…",
 },
 "Global Market — سوق للبيع والشراء": {
 "en": "Global Market — buy and sell",
@@ -2325,6 +2459,7 @@
 "tl": "Global Market — bumili at magbenta",
 "id": "Global Market — jual beli",
 "ja": "Global Market — 売買マーケット",
+"ko": "Global Market — 사고파는 장터",
 },
 "بيع وشراء في العالم كله: انشر إعلانك مجانًا، المشتري يلاقي اللي بيدوّر عليه، والاتنين يتكلموا مع بعض مباشرة.": {
 "en": "Buy and sell worldwide: post your listing free, find what you are looking for, and talk to each other directly.",
@@ -2342,6 +2477,7 @@
 "tl": "Bumili at magbenta: i-post nang libre ang listing mo, hanapin ang kailangan mo at mag-usap nang direkta.",
 "id": "Jual beli: pasang iklan Anda gratis, temukan yang Anda cari, dan bicara langsung satu sama lain.",
 "ja": "世界で売買: 無料で出品、探しているものが見つかり、直接やり取りできます。",
+"ko": "전 세계에서 사고파세요: 무료로 광고를 올리고, 찾는 물건을 찾고, 직접 대화하세요.",
 },
 "النشر مجاني للكل، ومفيش أي عمولة ومفيش أي رسوم على حد دلوقتي. ومفيش دفع أونلاين على الموقع: البايع والمشتري بيتفقوا ويتقاضوا مباشرة.": {
 "en": "Posting is free for everyone, with no commission and no fees right now. There is no online payment on the site: buyer and seller agree and pay each other directly.",
@@ -2359,6 +2495,7 @@
 "tl": "Libre ang pag-post para sa lahat, walang komisyon at walang bayad sa ngayon. Walang online na bayad sa site: nagkakasundo at direktang nagbabayaran ang bumibili at nagbebenta.",
 "id": "Memasang iklan gratis untuk semua, tanpa komisi dan tanpa biaya untuk sekarang. Tidak ada pembayaran online di situs: pembeli dan penjual sepakat dan membayar langsung satu sama lain.",
 "ja": "今は誰でも無料で出品でき、手数料も費用もありません。サイト上でのオンライン決済はなく、買い手と売り手が直接合意して支払います。",
+"ko": "지금은 누구나 무료로 광고를 올릴 수 있고 수수료도 비용도 없습니다. 사이트에서 온라인 결제는 없으며 구매자와 판매자가 직접 합의해 결제합니다.",
 },
 "مفيش أي دفع على الموقع ده.": {
 "en": "No payment on this site.",
@@ -2376,6 +2513,7 @@
 "tl": "Walang bayad sa site na ito.",
 "id": "Tidak ada pembayaran di situs ini.",
 "ja": "このサイトでは支払いは行いません。",
+"ko": "이 사이트에서는 결제하지 않습니다.",
 },
 "اتفق مع البايع مباشرة، عاين الحاجة قبل ما تدفع أي حاجة، واتقابلوا في مكان عام. التبليغ عن إعلان مش بيرجّع فلوس.": {
 "en": "Agree with the seller directly, inspect the item before paying anything, and meet in a public place. Reporting a listing does not get money back.",
@@ -2393,6 +2531,7 @@
 "tl": "Makipag-usap nang direkta sa nagbebenta, tingnan ang item bago magbayad ng kahit ano, at magkita sa pampublikong lugar. Hindi nagbabalik ng pera ang pag-report ng listing.",
 "id": "Sepakati langsung dengan penjual, periksa barangnya sebelum membayar apa pun, dan bertemulah di tempat umum. Melaporkan iklan tidak mengembalikan uang.",
 "ja": "売り手と直接合意し、支払う前に商品を確認し、人目のある場所で会ってください。広告を報告してもお金は戻りません。",
+"ko": "판매자와 직접 합의하고, 결제 전에 물건을 확인하고, 사람이 많은 곳에서 만나세요. 광고를 신고해도 돈이 돌아오지는 않습니다.",
 },
 "انشر اللي بتبيعه مجانًا، مع صورة وسعر ورقم تليفونك.": {
 "en": "Post what you are selling for free, with a photo, price and phone number.",
@@ -2410,6 +2549,7 @@
 "tl": "I-post nang libre ang ibinebenta mo, may larawan, presyo at numero ng telepono.",
 "id": "Pasang gratis apa yang Anda jual, dengan foto, harga, dan nomor telepon Anda.",
 "ja": "売りたいものを無料で出品。写真・価格・電話番号を添えて。",
+"ko": "팔고 싶은 물건을 무료로 올리세요. 사진, 가격, 전화번호를 함께.",
 },
 "المشتري يدوّر، وبعدين يتصل أو يراسلك على واتساب.": {
 "en": "The buyer searches, then calls or messages you on WhatsApp.",
@@ -2427,6 +2567,7 @@
 "tl": "Maghahanap ang bumibili, tapos tatawagan ka o i-message sa WhatsApp.",
 "id": "Pembeli mencari, lalu menelepon atau mengirim pesan WhatsApp kepada Anda.",
 "ja": "買い手が検索し、電話かWhatsAppで連絡します。",
+"ko": "구매자가 검색하고 전화나 WhatsApp으로 연락합니다.",
 },
 "تتفقوا وتتقاضوا مباشرة. مفيش أي فلوس بتتحرك على الموقع، ومفيش عمولة على حد.": {
 "en": "You agree and pay each other directly. No money moves through the site, and no commission from anyone.",
@@ -2444,6 +2585,7 @@
 "tl": "Magkakasundo kayo at direktang magbabayaran. Walang perang dumadaan sa site at walang komisyon mula sa kahit kanino.",
 "id": "Anda sepakat dan membayar langsung satu sama lain. Tidak ada uang lewat situs dan tidak ada komisi dari siapa pun.",
 "ja": "直接合意して支払います。サイトを通してお金は動かず、手数料も誰からもかかりません。",
+"ko": "직접 합의해 결제합니다. 사이트를 통해 돈이 오가지 않고 수수료도 없습니다.",
 },
 "لاحقًا، لما السوق يكبر، ممكن نضيف عمولة صغيرة، وهنعلنها بوضوح قبل ما تبدأ. النهارده مفيش أي رسوم على حد.": {
 "en": "Later, as the market grows, we may add a small commission and will announce it clearly before it starts. Today there are no fees for anyone.",
@@ -2461,6 +2603,7 @@
 "tl": "Mamaya, kapag lumaki ang merkado, maaaring magdagdag kami ng maliit na komisyon at ipapaalam nang malinaw bago ito magsimula. Ngayon, walang bayad para sa kahit kanino.",
 "id": "Nanti, ketika pasar tumbuh, kami mungkin menambahkan komisi kecil dan akan mengumumkannya dengan jelas sebelum mulai. Hari ini tidak ada biaya untuk siapa pun.",
 "ja": "今後市場が成長したら、少額の手数料を追加する可能性があり、開始前に明確にお知らせします。現在は誰にも費用はかかりません。",
+"ko": "나중에 시장이 커지면 소액의 수수료를 추가할 수 있으며 시작 전에 분명히 알립니다. 지금은 누구에게도 비용이 없습니다.",
 },
 "تصفح": {
 "en": "Browse",
@@ -2478,6 +2621,7 @@
 "tl": "Mag-browse",
 "id": "Jelajah",
 "ja": "閲覧",
+"ko": "둘러보기",
 },
 "إعلاناتي (": {
 "en": "My listings (",
@@ -2495,6 +2639,7 @@
 "tl": "Aking mga listing (",
 "id": "Iklan saya (",
 "ja": "マイ広告 (",
+"ko": "내 광고 (",
 },
 "مسح الفلاتر": {
 "en": "Clear filters",
@@ -2512,6 +2657,7 @@
 "tl": "I-clear ang mga filter",
 "id": "Hapus filter",
 "ja": "フィルターを解除",
+"ko": "필터 해제",
 },
 "إعلان جديد": {
 "en": "New listing",
@@ -2529,6 +2675,7 @@
 "tl": "Bagong listing",
 "id": "Iklan baru",
 "ja": "新規広告",
+"ko": "새 광고",
 },
 "بتبيع إيه؟": {
 "en": "What are you selling?",
@@ -2546,6 +2693,7 @@
 "tl": "Ano ang ibinebenta mo?",
 "id": "Apa yang Anda jual?",
 "ja": "何を売りますか？",
+"ko": "무엇을 파나요?",
 },
 "السعر (اختياري)": {
 "en": "Price (optional)",
@@ -2563,6 +2711,7 @@
 "tl": "Presyo (opsyonal)",
 "id": "Harga (opsional)",
 "ja": "価格（任意）",
+"ko": "가격(선택)",
 },
 "الفئة": {
 "en": "Category",
@@ -2580,6 +2729,7 @@
 "tl": "Kategorya",
 "id": "Kategori",
 "ja": "カテゴリー",
+"ko": "카테고리",
 },
 "الدولة": {
 "en": "Country",
@@ -2597,6 +2747,7 @@
 "tl": "Bansa",
 "id": "Negara",
 "ja": "国",
+"ko": "국가",
 },
 "المدينة": {
 "en": "City",
@@ -2614,6 +2765,7 @@
 "tl": "Lungsod",
 "id": "Kota",
 "ja": "都市",
+"ko": "도시",
 },
 "رقم الموبايل مع كود الدولة (واتساب)": {
 "en": "Mobile number with country code (WhatsApp)",
@@ -2631,6 +2783,7 @@
 "tl": "Numero ng cellphone na may country code (WhatsApp)",
 "id": "Nomor ponsel dengan kode negara (WhatsApp)",
 "ja": "国番号付き携帯番号（WhatsApp）",
+"ko": "국가 코드 포함 휴대폰 번호(WhatsApp)",
 },
 "تفاصيل (اختياري)": {
 "en": "Details (optional)",
@@ -2648,6 +2801,7 @@
 "tl": "Detalye (opsyonal)",
 "id": "Detail (opsional)",
 "ja": "詳細（任意）",
+"ko": "상세 설명(선택)",
 },
 "اعرض رقمي على الإعلان. لو سيبته مقفول، المشتري يوصلك على واتساب برضه.": {
 "en": "Show my number on the listing. If you leave it off, buyers can still reach you on WhatsApp.",
@@ -2665,6 +2819,7 @@
 "tl": "Ipakita ang numero ko sa listing. Kung iiwan na patay, maaari ka pa ring maabot ng bumibili sa WhatsApp.",
 "id": "Tampilkan nomor saya di iklan. Kalau dibiarkan mati, pembeli tetap bisa menghubungi Anda lewat WhatsApp.",
 "ja": "広告に番号を表示する。オフにしても買い手はWhatsAppで連絡できます。",
+"ko": "광고에 번호 표시. 끄더라도 구매자는 WhatsApp으로 연락할 수 있습니다.",
 },
 "صورة (اختياري)": {
 "en": "Photo (optional)",
@@ -2682,6 +2837,7 @@
 "tl": "Larawan (opsyonal)",
 "id": "Foto (opsional)",
 "ja": "写真（任意）",
+"ko": "사진(선택)",
 },
 "انشر الإعلان": {
 "en": "Post the listing",
@@ -2699,6 +2855,7 @@
 "tl": "I-post ang listing",
 "id": "Pasang iklan",
 "ja": "広告を公開",
+"ko": "광고 게시",
 },
 "إلغاء": {
 "en": "Cancel",
@@ -2716,6 +2873,7 @@
 "tl": "Kanselahin",
 "id": "Batal",
 "ja": "キャンセル",
+"ko": "취소",
 },
 "رقمك بيظهر للمشتري عشان يوصلك مباشرة. متكتبش رقم مش بتاعك.": {
 "en": "Your number is shown to buyers so they can reach you directly. Do not use someone else's number.",
@@ -2733,6 +2891,7 @@
 "tl": "Ipinapakita ang numero mo sa bumibili para maabot ka nang direkta. Huwag gamitin ang numero ng iba.",
 "id": "Nomor Anda ditampilkan ke pembeli agar mereka menghubungi langsung. Jangan pakai nomor orang lain.",
 "ja": "あなたの番号は買い手に表示され、直接連絡できます。他人の番号は使わないでください。",
+"ko": "번호는 구매자에게 표시되어 직접 연락할 수 있습니다. 다른 사람의 번호를 쓰지 마세요.",
 },
 "إعلاناتك": {
 "en": "Your listings",
@@ -2750,6 +2909,7 @@
 "tl": "Mga listing mo",
 "id": "Iklan Anda",
 "ja": "あなたの広告",
+"ko": "내 광고",
 },
 "الإعلانات اللي نشرتها من الحساب ده.": {
 "en": "The listings you posted from this account.",
@@ -2767,6 +2927,7 @@
 "tl": "Ang mga listing na naipost mo mula sa account na ito.",
 "id": "Iklan yang Anda pasang dari akun ini.",
 "ja": "このアカウントから出品した広告です。",
+"ko": "이 계정에서 올린 광고입니다.",
 },
 "كل اللي يفتح اللينك بيشوف نفس الإعلانات.": {
 "en": "Everyone who opens the link sees the same listings.",
@@ -2784,6 +2945,7 @@
 "tl": "Pareho ang listing na nakikita ng lahat ng nagbubukas ng link.",
 "id": "Semua yang membuka tautan melihat iklan yang sama.",
 "ja": "リンクを開いた全員が同じ広告を見ます。",
+"ko": "링크를 연 모든 사람이 같은 광고를 봅니다.",
 },
 "سياسة المراجعة والاعتراضات": {
 "en": "Moderation and appeals policy",
@@ -2801,6 +2963,7 @@
 "tl": "Patakaran sa pagsusuri at apela",
 "id": "Kebijakan moderasi dan banding",
 "ja": "審査と異議申し立ての方針",
+"ko": "검토 및 이의 제기 정책",
 },
 "أقسام الموقع": {
 "en": "Site sections",
@@ -2818,6 +2981,7 @@
 "tl": "Mga seksyon ng site",
 "id": "Bagian situs",
 "ja": "サイトのセクション",
+"ko": "사이트 섹션",
 },
 "دوّر: آيفون، كنبة، جاكيت، كهربائي...": {
 "en": "Search: iPhone, sofa, jacket, electrician...",
@@ -2835,6 +2999,7 @@
 "tl": "Maghanap: iPhone, sofa, jacket, elektrisyan...",
 "id": "Cari: iPhone, sofa, jaket, tukang listrik...",
 "ja": "検索: iPhone、ソファ、ジャケット、電気工事...",
+"ko": "검색: iPhone, 소파, 재킷, 전기 기사...",
 },
 "مثال: آيفون ١٣، ١٢٨ جيجا": {
 "en": "e.g. iPhone 13, 128GB",
@@ -2852,6 +3017,7 @@
 "tl": "hal. iPhone 13, 128GB",
 "id": "mis. iPhone 13, 128GB",
 "ja": "例: iPhone 13、128GB",
+"ko": "예: iPhone 13, 128GB",
 },
 "مثال: ٣٢٠ دولار، أو سيبها فاضية للسعر على السؤال": {
 "en": "e.g. 320 dollars, or leave it empty for price on request",
@@ -2869,6 +3035,7 @@
 "tl": "hal. 320 dolyar, o iwanang blangko para presyo kung tatanungin",
 "id": "mis. 320 dolar, atau biarkan kosong untuk harga nego",
 "ja": "例: 320ドル、空欄なら価格は応相談",
+"ko": "예: 320달러, 비우면 가격 문의",
 },
 "الحالة، المقاس، إيه اللي جوه، أي حاجة تفيد المشتري": {
 "en": "Condition, size, what is included, anything that helps the buyer",
@@ -2886,6 +3053,7 @@
 "tl": "Kondisyon, sukat, ano ang kasama, anumang makakatulong sa bumibili",
 "id": "Kondisi, ukuran, apa saja isinya, apa pun yang membantu pembeli",
 "ja": "状態、サイズ、付属品、買い手の参考になること",
+"ko": "상태, 크기, 포함 품목, 구매자에게 도움이 될 내용",
 },
 "مفيش إعلانات على Global Market": {
 "en": "No listings on Global Market",
@@ -2903,6 +3071,7 @@
 "tl": "Walang listing sa Global Market",
 "id": "Belum ada iklan di Global Market",
 "ja": "Global Market に広告はありません",
+"ko": "Global Market에 광고가 없습니다",
 },
 "آيفون 13، 128 جيجا، مستعمل": {
 "fr": "iPhone 13, 128 Go, d'occasion",
@@ -3144,6 +3313,7 @@
 "tl": "Ang usapan at bayad ay direkta sa pagitan ng bumibili at nagbebenta. Walang komisyon mula sa kahit kanino.",
 "id": "Kesepakatan dan pembayaran langsung antara pembeli dan penjual. Tidak ada komisi dari siapa pun.",
 "ja": "取引と支払いは買い手と売り手の間で直接です。手数料は誰からもかかりません。",
+"ko": "거래와 결제는 구매자와 판매자 사이에서 직접입니다. 누구에게도 수수료가 없습니다.",
 },
 "سوق عالمي للبيع والشراء — انشر إعلانك مجانًا": {
 "en": "A global marketplace to buy and sell — post free",
@@ -3161,6 +3331,7 @@
 "tl": "Pandaigdigang pamilihan — bumili at magbenta, libre ang pag-post",
 "id": "Pasar global untuk jual beli — pasang iklan gratis",
 "ja": "世界のマーケットプレイス — 無料で出品",
+"ko": "전 세계 장터 — 무료로 광고 올리기",
 },
 "مميز": {
 "en": "Featured",
@@ -3178,6 +3349,7 @@
 "tl": "Naka-feature",
 "id": "Unggulan",
 "ja": "注目",
+"ko": "추천",
 },
 "مميز لحد ": {
 "en": "Featured until ",
@@ -3195,6 +3367,7 @@
 "tl": "Naka-feature hanggang ",
 "id": "Unggulan hingga ",
 "ja": "注目期限: ",
+"ko": "추천 기간: ",
 },
 "عن المنصة": {
 "en": "About the platform",
@@ -3212,6 +3385,7 @@
 "tl": "Tungkol sa platform",
 "id": "Tentang platform",
 "ja": "プラットフォームについて",
+"ko": "플랫폼 소개",
 },
 "Global Market منصة أسسها ويملكها محمد صالح أحمد، رجل أعمال مصري مقيم في مصر. ": {
 "en": "Global Market was founded and is owned by Mohamed Saleh Ahmed, an Egyptian businessman based in Egypt. ",
@@ -3229,6 +3403,7 @@
 "tl": "Itinatag at pagmamay-ari ng Global Market ng negosyanteng Ehipsyo na si Mohamed Saleh Ahmed, nakabase sa Egypt. ",
 "id": "Global Market didirikan dan dimiliki oleh pengusaha Mesir Mohamed Saleh Ahmed, yang berbasis di Mesir. ",
 "ja": "Global Market はエジプトを拠点とするエジプト人実業家モハメド・サーレハ・アハメドが設立し、所有しています。",
+"ko": "Global Market은 이집트를 기반으로 활동하는 이집트인 사업가 모하메드 살레흐 아흐메드가 설립하고 소유하고 있습니다.",
 },
 "القاهرة": {
 "en": "Cairo",
@@ -3246,6 +3421,7 @@
 "tl": "Cairo",
 "id": "Kairo",
 "ja": "カイロ",
+"ko": "카이로",
 },
 "الإسكندرية": {
 "en": "Alexandria",
@@ -3263,6 +3439,7 @@
 "tl": "Alexandria",
 "id": "Alexandria",
 "ja": "アレクサンドリア",
+"ko": "알렉산드리아",
 },
 "المنصورة": {
 "en": "Mansoura",
@@ -3280,6 +3457,7 @@
 "tl": "Mansoura",
 "id": "Mansoura",
 "ja": "マンスーラ",
+"ko": "만수라",
 },
 "مصر": {
 "en": "Egypt",
@@ -3297,6 +3475,7 @@
 "tl": "Egypt",
 "id": "Mesir",
 "ja": "エジプト",
+"ko": "이집트",
 },
 "الصين": {
 "en": "China",
@@ -3314,6 +3493,7 @@
 "tl": "China",
 "id": "Tiongkok",
 "ja": "中国",
+"ko": "중국",
 },
 "مثال: القاهرة": {
 "en": "e.g. Cairo",
@@ -3331,9 +3511,15 @@
 "tl": "hal. Cairo",
 "id": "mis. Kairo",
 "ja": "例: カイロ",
+"ko": "예: 카이로",
 }
 };
     var META = {
+        ko: {
+            title: 'Global Market — 사고파는 장터',
+            desc: '전 세계에서 사고파세요: 무료로 광고를 올리고, 구매자가 직접 연락합니다. 사이트 결제 없음, 수수료 없음.',
+            locale: 'ko_KR'
+        },
         ja: {
             title: 'Global Market — 売買マーケット',
             desc: '世界で売買: 無料で出品、買い手が直接連絡。サイトでの支払いなし、手数料なし。',
@@ -3418,7 +3604,7 @@
     var LANG_LABEL = {
         ar: 'العربية', en: 'English', fr: 'Français', es: 'Español', de: 'Deutsch',
         it: 'Italiano', pt: 'Português', ru: 'Русский', tr: 'Türkçe', hi: 'हिन्दी',
-        ur: 'اردو', bn: 'বাংলা', tl: 'Tagalog', id: 'Bahasa Indonesia', zh: '中文', ja: '日本語'
+        ur: 'اردو', bn: 'বাংলা', tl: 'Tagalog', id: 'Bahasa Indonesia', zh: '中文', ko: '한국어', ja: '日本語'
     };
     /* Languages whose noun for "listing" changes with the number. */
     var COUNT_FORMS = {
