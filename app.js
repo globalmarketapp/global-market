@@ -4013,12 +4013,31 @@
         }
 
         if (rows.length === 0 && state.listings.length === 0 && sampleRows().length) {
-            var intro = document.createElement('p');
-            intro.className = 'sample-note';
-            intro.textContent = t('دي إعلانات تجريبية عشان تشوف شكل الموقع، مش عروض حقيقية ومفيش بايع وراها.');
-            results.appendChild(intro);
-            sampleRows().forEach(function (listing) { results.appendChild(cardNode(listing)); });
-            return;
+            var qs = state.query.trim().toLowerCase();
+            var shown = sampleRows().filter(function (listing) {
+                if (state.cat !== 'all' && listing.category !== state.cat) return false;
+                if (state.country !== 'all') {
+                    var cn = listing.country && (listing.country[LANG] || listing.country.ar);
+                    if (String(cn).toLowerCase() !== String(state.country).toLowerCase()) return false;
+                }
+                if (qs) {
+                    var hay = [listing.title && (listing.title[LANG] || listing.title.ar),
+                               listing.desc && (listing.desc[LANG] || listing.desc.ar),
+                               listing.city && (listing.city[LANG] || listing.city.ar),
+                               listing.country && (listing.country[LANG] || listing.country.ar),
+                               categoryLabel(listing.category)].join(' ').toLowerCase();
+                    if (hay.indexOf(qs) === -1) return false;
+                }
+                return true;
+            });
+            if (shown.length) {
+                var intro = document.createElement('p');
+                intro.className = 'sample-note';
+                intro.textContent = t('دي إعلانات تجريبية عشان تشوف شكل الموقع، مش عروض حقيقية ومفيش بايع وراها.');
+                results.appendChild(intro);
+                shown.forEach(function (listing) { results.appendChild(cardNode(listing)); });
+                return;
+            }
         }
 
         if (rows.length === 0) {
