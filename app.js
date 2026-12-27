@@ -4474,6 +4474,33 @@
         v = v.replace(/\bال/g, ' ').replace(/\s+/g, ' ');
         return v.trim();
     }
+    /* Consonant skeleton: drops the long vowels and weak letters people spell
+       differently (موبايل / موبيل), so both reduce to the same shape. */
+    function skel(v) {
+        return String(v || '').replace(/[\u0627\u0648\u064A\u0649\u0647\u0621\u0623\u0625\u0622\s]+/g, '');
+    }
+    /* Everyday synonyms Egyptian buyers actually type. */
+    var SEARCH_SYNONYMS = {
+        '\u0645\u0648\u0628\u0627\u064A\u0644': ['\u0645\u0648\u0628\u064A\u0644', '\u062A\u0644\u064A\u0641\u0648\u0646', '\u0647\u0627\u062A\u0641', '\u0633\u0645\u0627\u0631\u062A', '\u0627\u064A\u0641\u0648\u0646'],
+        '\u0639\u0631\u0628\u064A\u0647': ['\u0639\u0631\u0628\u064A\u0629', '\u0633\u064A\u0627\u0631\u0629', '\u0633\u064A\u0627\u0631\u0647'],
+        '\u0634\u0642\u0647': ['\u0634\u0642\u0629', '\u0639\u0642\u0627\u0631'],
+        '\u062A\u0644\u0641\u0648\u0646': ['\u0645\u0648\u0628\u0627\u064A\u0644', '\u0647\u0627\u062A\u0641']
+    };
+    function tokenMatches(token, hay, haySkel) {
+        if (hay.indexOf(token) !== -1) return true;
+        var ts = skel(token);
+        if (ts.length >= 3 && haySkel.indexOf(ts) !== -1) return true;
+        var alts = SEARCH_SYNONYMS[token];
+        if (alts) {
+            for (var i = 0; i < alts.length; i++) {
+                var alt = normAr(alts[i]);
+                if (hay.indexOf(alt) !== -1) return true;
+                var as = skel(alt);
+                if (as.length >= 3 && haySkel.indexOf(as) !== -1) return true;
+            }
+        }
+        return false;
+    }
     function searchHay(listing) {
         var parts = [pick(listing.title), pick(listing.desc), pick(listing.city), pick(listing.country),
                      categoryLabel(listing.category)];
@@ -4488,7 +4515,8 @@
             if (state.seller && normalizePhone(listing.phone) !== state.seller) return false;
             if (tokens.length) {
                 var hay = searchHay(listing);
-                for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) === -1) return false;
+                var haySkel = skel(hay);
+                for (var i = 0; i < tokens.length; i++) if (!tokenMatches(tokens[i], hay, haySkel)) return false;
             }
             return true;
         }));
