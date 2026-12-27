@@ -4471,7 +4471,7 @@
         v = v.replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627');
         v = v.replace(/\u0649/g, '\u064A').replace(/\u0626/g, '\u064A').replace(/\u0624/g, '\u0648');
         v = v.replace(/\u0629/g, '\u0647').replace(/\u0640/g, '');
-        v = v.replace(/\bال/g, ' ').replace(/\s+/g, ' ');
+        v = v.replace(/(^|\s)ال/g, '$1').replace(/\s+/g, ' ');
         return v.trim();
     }
     /* Consonant skeleton: drops the long vowels and weak letters people spell
