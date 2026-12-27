@@ -56,4 +56,19 @@
   <url><loc>https://globalmarketapp.github.io/global-market/ja-c-books.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/ja-c-animals.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/ja-c-services.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh.html</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-mobiles.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-cars.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-electronics.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-clothing.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-gifts.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-furniture.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-appliances.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-property.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-tools.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-sports.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-kids.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-books.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-animals.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-c-services.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
