@@ -3578,96 +3578,88 @@
         {
             id: 'sample-phone', sample: true, category: 'mobiles', photo: 'samples/phone.jpg',
             price: '3,200 ج.م',
-            title: { ar: 'آيفون 13، 128 جيجا، مستعمل', en: 'iPhone 13, 128GB, used', zh: 'iPhone 13，128GB，二手' },
+            title: { ar: 'آيفون 13، 128 جيجا، مستعمل', en: 'iPhone 13, 128GB, used', zh: 'iPhone 13，128GB，二手', ja: 'iPhone 13、128GB、中古'},
             desc: {
                 ar: 'مستعمل سنة، البطارية 89%، مع الكرتونة والشاحن. الشاشة سليمة.',
                 en: 'Used for a year, battery at 89%, box and charger included. Screen is clean.',
-                zh: '使用一年，电池 89%，含原包装和充电器，屏幕完好。'
-            },
+                zh: '使用一年，电池 89%，含原包装和充电器，屏幕完好。', ja: '1年使用、バッテリー89%、箱と充電器付き。画面はきれいです。'},
             city: { ar: 'القاهرة', en: 'Cairo', zh: '开罗' },
             country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-car', sample: true, category: 'cars', photo: 'samples/car.jpg',
             price: '55,000 ج.م',
-            title: { ar: 'تويوتا كورولا 2015، أوتوماتيك', en: 'Toyota Corolla 2015, automatic', zh: '丰田卡罗拉 2015，自动挡' },
+            title: { ar: 'تويوتا كورولا 2015، أوتوماتيك', en: 'Toyota Corolla 2015, automatic', zh: '丰田卡罗拉 2015，自动挡', ja: 'トヨタ カローラ 2015、AT'},
             desc: {
                 ar: 'ماشية 140 ألف كم، صيانة دورية، تكييف شغال، مفيش حوادث.',
                 en: '140,000 km, serviced regularly, working air conditioning, no accidents.',
-                zh: '行驶 14 万公里，定期保养，空调正常，无事故。'
-            },
+                zh: '行驶 14 万公里，定期保养，空调正常，无事故。', ja: '走行14万km、定期整備済み、エアコン動作、事故歴なし。'},
             city: { ar: 'القاهرة', en: 'Cairo', zh: '开罗' },
             country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-laptop', sample: true, category: 'electronics', photo: 'samples/laptop.jpg',
             price: '2,400 ج.م',
-            title: { ar: 'لابتوب لينوفو 14 بوصة، i5', en: 'Lenovo laptop 14 inch, i5', zh: '联想笔记本 14 英寸，i5' },
+            title: { ar: 'لابتوب لينوفو 14 بوصة، i5', en: 'Lenovo laptop 14 inch, i5', zh: '联想笔记本 14 英寸，i5', ja: 'Lenovo ノートPC 14インチ、i5'},
             desc: {
                 ar: 'رام 8 جيجا، هارد 256 SSD، بطارية بتقعد 5 ساعات، مع الشاحن.',
                 en: '8GB RAM, 256GB SSD, battery lasts about 5 hours, charger included.',
-                zh: '8GB 内存，256GB 固态硬盘，续航约 5 小时，含充电器。'
-            },
+                zh: '8GB 内存，256GB 固态硬盘，续航约 5 小时，含充电器。', ja: 'メモリ8GB、SSD 256GB、バッテリー約5時間、充電器付き。'},
             city: { ar: 'الإسكندرية', en: 'Alexandria', zh: '亚历山大' },
             country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-jacket', sample: true, category: 'clothing', photo: 'samples/jacket.jpg',
             price: '120 ج.م',
-            title: { ar: 'جاكيت شتوي رجالي، مقاس L', en: "Men's winter jacket, size L", zh: '男士冬季外套，L 码' },
+            title: { ar: 'جاكيت شتوي رجالي، مقاس L', en: "Men's winter jacket, size L", zh: '男士冬季外套，L 码', ja: 'メンズ ウィンタージャケット、L'},
             desc: {
                 ar: 'لبس مرة واحدة، لون كحلي، دافي ومقاوم للمية.',
                 en: 'Worn once, navy blue, warm and water resistant.',
-                zh: '只穿过一次，藏青色，保暖防泼水。'
-            },
+                zh: '只穿过一次，藏青色，保暖防泼水。', ja: '一度だけ着用、ネイビー、暖かく撥水性あり。'},
             city: { ar: 'القاهرة', en: 'Cairo', zh: '开罗' },
             country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-sofa', sample: true, category: 'furniture', photo: 'samples/sofa.jpg',
             price: '1,800 ج.م',
-            title: { ar: 'كنبة 3 مقاعد، قماش بيج', en: 'Three seat sofa, beige fabric', zh: '三人布艺沙发，米色' },
+            title: { ar: 'كنبة 3 مقاعد، قماش بيج', en: 'Three seat sofa, beige fabric', zh: '三人布艺沙发，米色', ja: '3人掛けソファ、ベージュ生地'},
             desc: {
                 ar: 'حالة ممتازة، مقاس 210 سم، مفيش أي خدوش.',
                 en: 'Excellent condition, 210 cm wide, no scratches.',
-                zh: '状况良好，宽 210 厘米，无划痕。'
-            },
+                zh: '状况良好，宽 210 厘米，无划痕。', ja: '状態良好、幅210cm、傷なし。'},
             city: { ar: 'المنصورة', en: 'Mansoura', zh: '曼苏拉' },
             country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-gift', sample: true, category: 'gifts', photo: 'samples/gift.jpg',
             price: '150 ج.م',
-            title: { ar: 'بوكس هدية مع ورد', en: 'Gift box with flowers', zh: '礼盒配鲜花' },
+            title: { ar: 'بوكس هدية مع ورد', en: 'Gift box with flowers', zh: '礼盒配鲜花', ja: '花付きギフトボックス'},
             desc: {
                 ar: 'بوكس شوكولاتة وبطاقة تهنئة مع بوكيه ورد صغير.',
                 en: 'Chocolate box and a greeting card with a small bouquet.',
-                zh: '巧克力礼盒和贺卡，附小束鲜花。'
-            },
+                zh: '巧克力礼盒和贺卡，附小束鲜花。', ja: 'チョコレートとグリーティングカード、小さな花束付き。'},
             city: { ar: 'الإسكندرية', en: 'Alexandria', zh: '亚历山大' },
             country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-bike', sample: true, category: 'sports', photo: 'samples/bike.jpg',
             price: '900 ج.م',
-            title: { ar: 'عجلة جبلية 26 بوصة', en: 'Mountain bike, 26 inch', zh: '26 英寸山地自行车' },
+            title: { ar: 'عجلة جبلية 26 بوصة', en: 'Mountain bike, 26 inch', zh: '26 英寸山地自行车', ja: 'マウンテンバイク 26インチ'},
             desc: {
                 ar: '21 سرعة، فرامل شغالة، الكاوتش جديد.',
                 en: '21 speeds, working brakes, new tyres.',
-                zh: '21 速，刹车正常，新轮胎。'
-            },
+                zh: '21 速，刹车正常，新轮胎。', ja: '21段変速、ブレーキ良好、タイヤ新品。'},
             city: { ar: 'القاهرة', en: 'Cairo', zh: '开罗' },
             country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         },
         {
             id: 'sample-books', sample: true, category: 'books', photo: 'samples/books.jpg',
             price: '60 ج.م',
-            title: { ar: 'مجموعة كتب مستعملة', en: 'Bundle of used books', zh: '二手图书一套' },
+            title: { ar: 'مجموعة كتب مستعملة', en: 'Bundle of used books', zh: '二手图书一套', ja: '中古本まとめ売り'},
             desc: {
                 ar: '6 كتب متنوعة، حالة كويسة، للبيع مع بعض.',
                 en: 'Six mixed books in good condition, sold together.',
-                zh: '六本不同类型的书，状况良好，一起出售。'
-            },
+                zh: '六本不同类型的书，状况良好，一起出售。', ja: '6冊セット、状態良好、まとめて販売。'},
             city: { ar: 'الإسكندرية', en: 'Alexandria', zh: '亚历山大' },
             country: { ar: 'مصر', en: 'Egypt', zh: '埃及' }
         }
