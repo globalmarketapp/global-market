@@ -213,3 +213,10 @@ html[lang="ja"] body { font-family: -apple-system, "Hiragino Sans", "Yu Gothic",
 html[lang="ko"] body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; }
 .card-badge.card-owner { background: #1f6f5c; color: #fff; }
 .detail-badge.detail-owner { background: #e8f3ef; color: #1f6f5c; }
+
+.ideas-grid { display: grid; gap: 12px; }
+.idea-card { border: 1px solid #e6e6e6; border-radius: 12px; padding: 14px; background: #fff; }
+.idea-badge { display: inline-block; margin: 0 0 8px; padding: 2px 8px; border-radius: 999px;
+  background: #fff4e0; color: #8a5a00; font-size: 11px; line-height: 18px; font-weight: 600; }
+.idea-name { margin: 0 0 6px; font-size: 16px; line-height: 23px; font-weight: 600; color: var(--ink); }
+.idea-card .btn { margin-top: 10px; }

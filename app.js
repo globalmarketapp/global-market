@@ -5119,6 +5119,22 @@
 
     /* ---------- navigation ---------- */
 
+    /* Any "post an ad about this" button on a static idea card opens the form
+       already set to that category. */
+    document.addEventListener('click', function (ev) {
+        var target = ev.target && ev.target.closest ? ev.target.closest('[data-gm-post]') : null;
+        if (!target) return;
+        ev.preventDefault();
+        var cat = target.getAttribute('data-gm-post');
+        if (cat && cat !== 'all') {
+            state.form.category = cat;
+            state.cat = cat;
+            renderPostCats();
+        }
+        setView('post');
+        window.scrollTo(0, 0);
+    });
+
     function setView(view) {
         state.view = view;
         ['browse', 'post', 'mine', 'detail', 'account'].forEach(function (name) {
