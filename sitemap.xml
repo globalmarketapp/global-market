@@ -106,4 +106,6 @@
   <url><loc>https://globalmarketapp.github.io/global-market/en-l-93f01e0826.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/l-50f671179c.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/en-l-50f671179c.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/best-selling.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-best-selling.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
