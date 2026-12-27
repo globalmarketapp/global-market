@@ -33,6 +33,24 @@
 "ja": "サンプル広告",
 "ko": "샘플 광고",
 },
+"من أعمال المنصة": {
+"en": "Owner's own work",
+"zh": "平台所有者的作品",
+"ja": "運営者自身の制作",
+"ko": "운영자 본인 작업",
+"fr": "Travail du propriétaire",
+"es": "Trabajo del propietario",
+"de": "Eigene Arbeit des Betreibers",
+"it": "Lavoro del proprietario",
+"pt": "Trabalho do proprietário",
+"ru": "Работа владельца",
+"tr": "Sitenin sahibinin işi",
+"hi": "प्लेटफ़ॉर्म मालिक का काम",
+"ur": "پلیٹ فارم کے مالک کا کام",
+"bn": "প্ল্যাটফর্ম মালিকের কাজ",
+"tl": "Gawa ng may-ari",
+"id": "Karya pemilik platform"
+},
 "دي إعلانات تجريبية عشان تشوف شكل الموقع، مش عروض حقيقية ومفيش بايع وراها.": {
 "en": "These are sample listings that show how the site looks. They are not real offers and there is no seller behind them.",
 "zh": "这些是示例商品，用于展示网站效果，并非真实出售，也没有卖家。",
@@ -4246,7 +4264,11 @@
         price.textContent = priceText(listing);
         var meta = document.createElement('span');
         meta.className = 'card-meta';
-        meta.textContent = pick(listing.city) + ', ' + pick(listing.country) + (listing.sample ? '' : ' · ' + timeAgo(listing.createdAt));
+        var metaParts = [];
+        if (pick(listing.city)) metaParts.push(pick(listing.city));
+        if (pick(listing.country)) metaParts.push(pick(listing.country));
+        if (!listing.sample) metaParts.push(timeAgo(listing.createdAt));
+        meta.textContent = metaParts.join(' · ');
         body.appendChild(title);
         body.appendChild(price);
         body.appendChild(meta);
@@ -4258,6 +4280,11 @@
             badge.className = 'card-badge';
             badge.textContent = t('إعلان تجريبي');
             card.appendChild(badge);
+        } else if (listing.owner_listing) {
+            var obadge = document.createElement('span');
+            obadge.className = 'card-badge card-owner';
+            obadge.textContent = t('من أعمال المنصة');
+            card.appendChild(obadge);
         } else if (isFeatured(listing)) {
             var fbadge = document.createElement('span');
             fbadge.className = 'card-badge card-featured';
@@ -4469,6 +4496,11 @@
             detailBadge.className = 'detail-badge';
             detailBadge.textContent = t('إعلان تجريبي');
             wrap.appendChild(detailBadge);
+        } else if (listing.owner_listing) {
+            var oDetailBadge = document.createElement('p');
+            oDetailBadge.className = 'detail-badge detail-owner';
+            oDetailBadge.textContent = t('من أعمال المنصة');
+            wrap.appendChild(oDetailBadge);
         } else if (isFeatured(listing)) {
             var fDetailBadge = document.createElement('p');
             fDetailBadge.className = 'detail-badge detail-featured';
@@ -4488,7 +4520,11 @@
 
         var meta = document.createElement('p');
         meta.className = 'detail-meta';
-        meta.textContent = categoryLabel(listing.category) + ' · ' + pick(listing.city) + ', ' + pick(listing.country) + (listing.sample ? '' : ' · ' + timeAgo(listing.createdAt));
+        var dParts = [categoryLabel(listing.category)];
+        if (pick(listing.city)) dParts.push(pick(listing.city));
+        if (pick(listing.country)) dParts.push(pick(listing.country));
+        if (!listing.sample) dParts.push(timeAgo(listing.createdAt));
+        meta.textContent = dParts.join(' · ');
         wrap.appendChild(meta);
 
         if (listing.desc) {
