@@ -4486,10 +4486,10 @@
         '\u0634\u0642\u0647': ['\u0634\u0642\u0629', '\u0639\u0642\u0627\u0631'],
         '\u062A\u0644\u0641\u0648\u0646': ['\u0645\u0648\u0628\u0627\u064A\u0644', '\u0647\u0627\u062A\u0641']
     };
-    function tokenMatches(token, hay, haySkel) {
+    function tokenMatches(token, hay, haySkel, hayWords) {
         if (hay.indexOf(token) !== -1) return true;
         var ts = skel(token);
-        if (ts.length >= 3 && haySkel.indexOf(ts) !== -1) return true;
+        if (ts.length >= 3 && hayWords && hayWords.indexOf(ts) !== -1) return true;
         var alts = SEARCH_SYNONYMS[token];
         if (alts) {
             for (var i = 0; i < alts.length; i++) {
@@ -4516,7 +4516,8 @@
             if (tokens.length) {
                 var hay = searchHay(listing);
                 var haySkel = skel(hay);
-                for (var i = 0; i < tokens.length; i++) if (!tokenMatches(tokens[i], hay, haySkel)) return false;
+                var hayWords = hay.split(' ').map(skel);
+                for (var i = 0; i < tokens.length; i++) if (!tokenMatches(tokens[i], hay, haySkel, hayWords)) return false;
             }
             return true;
         }));
