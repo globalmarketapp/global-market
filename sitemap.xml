@@ -156,4 +156,11 @@
   <url><loc>https://globalmarketapp.github.io/global-market/ja-best-selling.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/zh-best-selling.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/ko-best-selling.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/sells-in-egypt.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-sells-in-egypt.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/sells-in-gulf.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-sells-in-gulf.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/sells-in-china.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-sells-in-china.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/zh-sells-in-china.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
