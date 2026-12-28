@@ -859,6 +859,18 @@
 "ja": "別のカテゴリーを試すか、フィルターを解除してください。",
 "ko": "다른 카테고리를 선택하거나 필터를 해제하세요.",
 },
+"مفيش طلبات في القسم ده لسه": {
+"en": "No wanted posts here yet",
+"zh": "这里还没有求购信息",
+"ja": "このカテゴリーにはまだ募集がありません",
+"ko": "이 카테고리에는 아직 구합니다 글이 없습니다",
+},
+"انشر إعلان مطلوب وخلّي اللي عنده الحاجة يوصلك على واتساب.": {
+"en": "Post a wanted ad and whoever has the item reaches you on WhatsApp.",
+"zh": "发布求购信息，有货的人会通过 WhatsApp 联系你。",
+"ja": "募集広告を出せば、持っている人が WhatsApp で連絡してきます。",
+"ko": "구합니다 글을 올리면 물건을 가진 사람이 WhatsApp으로 연락합니다.",
+},
 "انشر إعلان": {
 "en": "Post a listing",
 "zh": "发布商品",
@@ -4815,12 +4827,16 @@
             box.className = 'empty';
             var heading = document.createElement('p');
             heading.className = 'empty-title';
-            heading.textContent = state.listings.length === 0 ? t('مفيش إعلانات لسه') : t('مفيش نتايج للفلتر ده');
+            var noWanted = state.kind === 'wanted';
+            heading.textContent = noWanted ? t('مفيش طلبات في القسم ده لسه')
+                : (state.listings.length === 0 ? t('مفيش إعلانات لسه') : t('مفيش نتايج للفلتر ده'));
             var note = document.createElement('p');
             note.className = 'note';
-            note.textContent = state.listings.length === 0
-                ? t('كن أول واحد ينشر. إعلانك بيظهر لكل اللي يفتح اللينك.')
-                : t('جرّب فئة تانية، أو امسح الفلاتر.');
+            note.textContent = noWanted
+                ? t('انشر إعلان مطلوب وخلّي اللي عنده الحاجة يوصلك على واتساب.')
+                : (state.listings.length === 0
+                    ? t('كن أول واحد ينشر. إعلانك بيظهر لكل اللي يفتح اللينك.')
+                    : t('جرّب فئة تانية، أو امسح الفلاتر.'));
             var actions = document.createElement('div');
             actions.className = 'actions';
             var add = document.createElement('button');
