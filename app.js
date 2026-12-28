@@ -3780,18 +3780,30 @@
         return 'ar';
     }
 
+    /* A page that shipped its own title and description keeps them: the category,
+       guide and wanted pages are written per page, and the generic site title
+       must not overwrite them once the app boots. */
+    var PAGE_TITLE = document.title;
+    var PAGE_DESC = (document.querySelector('meta[name="description"]') || {}).content || '';
+    function pageOwnsTitle() {
+        return !!PAGE_TITLE && PAGE_TITLE !== META.ar.title && PAGE_TITLE !== META.en.title;
+    }
+    function pageOwnsDesc() {
+        return !!PAGE_DESC && PAGE_DESC !== META.ar.desc && PAGE_DESC !== META.en.desc;
+    }
     function applyMeta() {
         var meta = META[LANG] || META.ar;
-        document.title = meta.title;
+        if (!pageOwnsTitle()) document.title = meta.title;
         var pairs = [
-            ['meta[name="description"]', meta.desc],
-            ['meta[property="og:title"]', meta.title],
-            ['meta[property="og:description"]', meta.desc],
-            ['meta[property="og:locale"]', meta.locale],
-            ['meta[name="twitter:title"]', meta.title],
-            ['meta[name="twitter:description"]', meta.desc]
+            ['meta[name="description"]', meta.desc, pageOwnsDesc()],
+            ['meta[property="og:title"]', meta.title, pageOwnsTitle()],
+            ['meta[property="og:description"]', meta.desc, pageOwnsDesc()],
+            ['meta[property="og:locale"]', meta.locale, false],
+            ['meta[name="twitter:title"]', meta.title, pageOwnsTitle()],
+            ['meta[name="twitter:description"]', meta.desc, pageOwnsDesc()]
         ];
         pairs.forEach(function (pair) {
+            if (pair[2]) return;
             var node = document.querySelector(pair[0]);
             if (node) node.setAttribute('content', pair[1]);
         });
