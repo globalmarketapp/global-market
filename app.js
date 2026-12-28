@@ -4033,6 +4033,8 @@
         authError: '',
         loading: true,
         error: '',
+        sort: 'new',
+        attrs: {},
         form: { category: '', country: '', photo: null }
     };
 
@@ -4262,6 +4264,7 @@
                         userId: row.user_id || '',
                         showPhone: !!row.show_phone,
                         reports: row.report_count || 0,
+                        attrs: row.attrs || {},
                         createdAt: new Date(row.created_at).getTime(),
                         featuredUntil: row.featured_until ? new Date(row.featured_until).getTime() : 0
                     };
@@ -4442,6 +4445,7 @@
             fillChip(chip, item);
             chip.addEventListener('click', function () {
                 state.cat = item.id;
+                state.attrs = {};
                 renderCats();
                 renderBrowse();
             });
@@ -4503,13 +4507,201 @@
     }
     function searchHay(listing) {
         var parts = [pick(listing.title), pick(listing.desc), pick(listing.city), pick(listing.country),
-                     categoryLabel(listing.category)];
+                     categoryLabel(listing.category), attrHay(listing)];
         return normAr(parts.join(' '));
+    }
+
+    /* Category fields. A buyer filters on these; the post form asks for them as
+       soon as a category is picked. Stored in listings.attrs as {key: value}. */
+    var COND = [['new', 'جديد', 'New'], ['like_new', 'زي الجديد', 'Like new'], ['used', 'مستعمل', 'Used']];
+    var CAT_ATTRS = {
+        mobiles: [
+            ['brand', 'الماركة', 'Brand', [['iphone', 'آيفون', 'iPhone'], ['samsung', 'سامسونج', 'Samsung'], ['xiaomi', 'شاومي', 'Xiaomi'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND],
+            ['storage', 'المساحة', 'Storage', [['64', '64 جيجا', '64GB'], ['128', '128 جيجا', '128GB'], ['256', '256 جيجا أو أكتر', '256GB+']]]
+        ],
+        cars: [
+            ['brand', 'الماركة', 'Make', [['toyota', 'تويوتا', 'Toyota'], ['nissan', 'نيسان', 'Nissan'], ['hyundai', 'هيونداي', 'Hyundai'], ['kia', 'كيا', 'Kia'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND],
+            ['fuel', 'الوقود', 'Fuel', [['petrol', 'بنزين', 'Petrol'], ['diesel', 'ديزل', 'Diesel'], ['hybrid', 'هايبرد', 'Hybrid'], ['electric', 'كهربا', 'Electric']]],
+            ['year', 'سنة الصنع', 'Year', [['2020', '2020 أو أحدث', '2020 or newer'], ['2015', '2015–2019', '2015–2019'], ['2010', '2010–2014', '2010–2014'], ['older', 'أقدم من كده', 'Older']]]
+        ],
+        electronics: [
+            ['type', 'النوع', 'Type', [['laptop', 'لابتوب', 'Laptop'], ['screen', 'شاشة أو تلفزيون', 'Screen or TV'], ['audio', 'سماعات وصوت', 'Audio'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        clothing: [
+            ['size', 'المقاس', 'Size', [['s', 'S', 'S'], ['m', 'M', 'M'], ['l', 'L', 'L'], ['xl', 'XL أو أكبر', 'XL or bigger'], ['other', 'مقاس تاني', 'Other size']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        gifts: [
+            ['type', 'النوع', 'Type', [['jewellery', 'مجوهرات', 'Jewellery'], ['watches', 'ساعات', 'Watches'], ['collectible', 'تحف ومقتنيات', 'Collectibles'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        furniture: [
+            ['type', 'النوع', 'Type', [['wardrobe', 'دولاب أو وحدة', 'Wardrobe or unit'], ['bed', 'سرير', 'Bed'], ['kitchen', 'مطبخ', 'Kitchen'], ['sofa', 'كنب أو مجلس', 'Sofa'], ['other', 'أخرى', 'Other']]],
+            ['material', 'الخامة', 'Material', [['wood', 'خشب', 'Wood'], ['mdf', 'MDF', 'MDF'], ['aluminium', 'ألومنيوم', 'Aluminium'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        appliances: [
+            ['type', 'النوع', 'Type', [['fridge', 'تلاجة', 'Fridge'], ['washer', 'غسالة', 'Washer'], ['ac', 'تكييف', 'Air conditioner'], ['cooker', 'بوتاجاز', 'Cooker'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        property: [
+            ['deal', 'إيجار ولا بيع', 'Rent or sale', [['rent', 'إيجار', 'Rent'], ['sale', 'بيع', 'Sale']]],
+            ['rooms', 'عدد الأوض', 'Rooms', [['1', 'أوضة', '1'], ['2', 'أوضتين', '2'], ['3', '3 أوض', '3'], ['4', '4 أوض أو أكتر', '4+']]]
+        ],
+        tools: [
+            ['type', 'النوع', 'Type', [['power', 'عدد كهربائية', 'Power tools'], ['hand', 'عدد يدوية', 'Hand tools'], ['workshop', 'معدات ورشة', 'Workshop kit'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        sports: [
+            ['type', 'النوع', 'Type', [['bike', 'عجلة', 'Bicycle'], ['gym', 'أجهزة تمرين', 'Gym equipment'], ['wear', 'ملابس وأحذية رياضية', 'Sportswear'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        kids: [
+            ['type', 'النوع', 'Type', [['toys', 'ألعاب', 'Toys'], ['stroller', 'عربية بيبي', 'Stroller'], ['desk', 'مكتب دراسة', 'Study desk'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        books: [
+            ['type', 'النوع', 'Type', [['study', 'كتب دراسية', 'Textbooks'], ['fiction', 'روايات وأدب', 'Fiction'], ['reference', 'مراجع', 'Reference'], ['other', 'أخرى', 'Other']]],
+            ['condition', 'الحالة', 'Condition', COND]
+        ],
+        animals: [
+            ['type', 'النوع', 'Type', [['birds', 'طيور', 'Birds'], ['cats', 'قطط', 'Cats'], ['dogs', 'كلاب', 'Dogs'], ['supplies', 'مستلزمات', 'Supplies'], ['other', 'أخرى', 'Other']]]
+        ],
+        services: [
+            ['type', 'النوع', 'Type', [['freelance', 'فريلانس', 'Freelance'], ['repair', 'صيانة وتركيب', 'Repair and fitting'], ['moving', 'نقل وشيل', 'Moving'], ['lessons', 'دروس', 'Lessons'], ['other', 'أخرى', 'Other']]]
+        ]
+    };
+    function attrDefs(cat) { return CAT_ATTRS[cat] || []; }
+    function al(ar, en) { return LANG === 'ar' ? ar : en; }
+    function attrOptionLabel(def, value) {
+        var opts = def[3] || [];
+        for (var i = 0; i < opts.length; i++) if (opts[i][0] === value) return al(opts[i][1], opts[i][2]);
+        return value;
+    }
+    function attrHay(listing) {
+        var attrs = listing.attrs || {};
+        var defs = attrDefs(listing.category);
+        var out = [];
+        for (var i = 0; i < defs.length; i++) {
+            var value = attrs[defs[i][0]];
+            if (value) out.push(defs[i][1], defs[i][2], attrOptionLabel(defs[i], value));
+        }
+        return out.join(' ');
+    }
+    /* Price as a number, so "١٢٠٠ جنيه" and "1,200 EGP" sort together.
+       Anything without a number (حسب المقاس) sorts to the end. */
+    function priceNum(listing) {
+        var raw = String(listing.price || '');
+        raw = raw.replace(/[\u0660-\u0669]/g, function (ch) { return String(ch.charCodeAt(0) - 1632); });
+        var match = raw.match(/\d[\d.,]*/);
+        if (!match) return null;
+        var value = parseFloat(match[0].replace(/,/g, ''));
+        return isFinite(value) ? value : null;
+    }
+    function condRank(listing) {
+        var value = (listing.attrs || {}).condition;
+        if (value === 'new') return 0;
+        if (value === 'like_new') return 1;
+        if (value === 'used') return 2;
+        return 3;
+    }
+    function sortRows(rows) {
+        var out = rows.slice();
+        if (state.sort === 'price-asc' || state.sort === 'price-desc') {
+            var dir = state.sort === 'price-asc' ? 1 : -1;
+            out.sort(function (a, b) {
+                var pa = priceNum(a), pb = priceNum(b);
+                if (pa === null && pb === null) return b.createdAt - a.createdAt;
+                if (pa === null) return 1;
+                if (pb === null) return -1;
+                if (pa === pb) return b.createdAt - a.createdAt;
+                return (pa - pb) * dir;
+            });
+            return out;
+        }
+        if (state.sort === 'condition') {
+            out.sort(function (a, b) {
+                var d = condRank(a) - condRank(b);
+                return d ? d : b.createdAt - a.createdAt;
+            });
+            return out;
+        }
+        return featuredFirst(out);
+    }
+    function filterBarHost() {
+        var bar = el('filter-bar');
+        if (bar) return bar;
+        var results = el('results');
+        if (!results) return null;
+        bar = document.createElement('div');
+        bar.id = 'filter-bar';
+        bar.className = 'filter-bar';
+        results.parentNode.insertBefore(bar, results);
+        return bar;
+    }
+    function renderFilterBar() {
+        var bar = filterBarHost();
+        if (!bar) return;
+        bar.textContent = '';
+
+        var sortWrap = document.createElement('label');
+        sortWrap.className = 'filter-item';
+        var sortLab = document.createElement('span');
+        sortLab.className = 'filter-label';
+        sortLab.textContent = t('ترتيب');
+        var sortSel = document.createElement('select');
+        sortSel.className = 'select filter-select';
+        [['new', 'الأحدث'], ['price-asc', 'السعر: من الأقل للأعلى'], ['price-desc', 'السعر: من الأعلى للأقل'], ['condition', 'الحالة: الجديد الأول']]
+            .forEach(function (pair) {
+                var opt = document.createElement('option');
+                opt.value = pair[0];
+                opt.textContent = t(pair[1]);
+                if (state.sort === pair[0]) opt.selected = true;
+                sortSel.appendChild(opt);
+            });
+        sortSel.addEventListener('change', function () { state.sort = sortSel.value; renderBrowse(); });
+        sortWrap.appendChild(sortLab);
+        sortWrap.appendChild(sortSel);
+        bar.appendChild(sortWrap);
+
+        var defs = attrDefs(state.cat);
+        defs.forEach(function (def) {
+            var wrap = document.createElement('label');
+            wrap.className = 'filter-item';
+            var lab = document.createElement('span');
+            lab.className = 'filter-label';
+            lab.textContent = al(def[1], def[2]);
+            var sel = document.createElement('select');
+            sel.className = 'select filter-select';
+            var allOpt = document.createElement('option');
+            allOpt.value = '';
+            allOpt.textContent = t('الكل');
+            sel.appendChild(allOpt);
+            (def[3] || []).forEach(function (opt) {
+                var o = document.createElement('option');
+                o.value = opt[0];
+                o.textContent = al(opt[1], opt[2]);
+                if (state.attrs[def[0]] === opt[0]) o.selected = true;
+                sel.appendChild(o);
+            });
+            sel.addEventListener('change', function () {
+                if (sel.value) state.attrs[def[0]] = sel.value;
+                else delete state.attrs[def[0]];
+                renderBrowse();
+            });
+            wrap.appendChild(lab);
+            wrap.appendChild(sel);
+            bar.appendChild(wrap);
+        });
     }
 
     function filtered() {
         var tokens = normAr(state.query.trim()).split(' ').filter(Boolean);
-        return featuredFirst(state.listings.filter(function (listing) {
+        var defs = attrDefs(state.cat);
+        return sortRows(state.listings.filter(function (listing) {
             if (state.cat !== 'all' && listing.category !== state.cat) return false;
             if (state.country !== 'all' && listing.country !== state.country) return false;
             if (state.seller && normalizePhone(listing.phone) !== state.seller) return false;
@@ -4519,11 +4711,16 @@
                 var hayWords = hay.split(' ').map(skel);
                 for (var i = 0; i < tokens.length; i++) if (!tokenMatches(tokens[i], hay, haySkel, hayWords)) return false;
             }
+            for (var d = 0; d < defs.length; d++) {
+                var want = state.attrs[defs[d][0]];
+                if (want && (listing.attrs || {})[defs[d][0]] !== want) return false;
+            }
             return true;
         }));
     }
 
     function renderBrowse() {
+        renderFilterBar();
         var rows = filtered();
         el('result-count').textContent = state.loading ? t('بنحمّل…') : countText(rows.length);
         el('clear-filters').hidden = !(state.cat !== 'all' || state.country !== 'all' || state.query);
@@ -4684,6 +4881,27 @@
         if (!listing.sample) dParts.push(timeAgo(listing.createdAt));
         meta.textContent = dParts.join(' · ');
         wrap.appendChild(meta);
+
+        var dAttrs = listing.attrs || {};
+        var dDefs = attrDefs(listing.category);
+        var dRows = [];
+        for (var di = 0; di < dDefs.length; di++) {
+            var dValue = dAttrs[dDefs[di][0]];
+            if (dValue) dRows.push([al(dDefs[di][1], dDefs[di][2]), attrOptionLabel(dDefs[di], dValue)]);
+        }
+        if (dRows.length) {
+            var dList = document.createElement('dl');
+            dList.className = 'detail-attrs';
+            dRows.forEach(function (pair) {
+                var dt = document.createElement('dt');
+                dt.textContent = pair[0];
+                var dd = document.createElement('dd');
+                dd.textContent = pair[1];
+                dList.appendChild(dt);
+                dList.appendChild(dd);
+            });
+            wrap.appendChild(dList);
+        }
 
         if (listing.desc) {
             var desc = document.createElement('p');
@@ -4915,6 +5133,65 @@
         mine.forEach(function (listing) { host.appendChild(cardNode(listing)); });
     }
 
+    function postAttrsHost() {
+        var host = el('post-attrs');
+        if (host) return host;
+        var cats = el('post-cats');
+        if (!cats) return null;
+        var field = document.createElement('div');
+        field.className = 'field';
+        var label = document.createElement('span');
+        label.className = 'label';
+        label.textContent = t('تفاصيل القسم');
+        var inner = document.createElement('div');
+        inner.id = 'post-attrs';
+        inner.className = 'post-attrs';
+        field.appendChild(label);
+        field.appendChild(inner);
+        var anchorField = cats.parentNode;
+        anchorField.parentNode.insertBefore(field, anchorField.nextSibling);
+        return inner;
+    }
+    function renderPostAttrs() {
+        var host = postAttrsHost();
+        if (!host) return;
+        host.textContent = '';
+        var defs = attrDefs(state.form.category);
+        if (!defs.length) return;
+        defs.forEach(function (def) {
+            var wrap = document.createElement('label');
+            wrap.className = 'post-attr';
+            var lab = document.createElement('span');
+            lab.className = 'filter-label';
+            lab.textContent = al(def[1], def[2]);
+            var sel = document.createElement('select');
+            sel.className = 'select';
+            sel.setAttribute('data-attr', def[0]);
+            var blank = document.createElement('option');
+            blank.value = '';
+            blank.textContent = t('مش مهم');
+            sel.appendChild(blank);
+            (def[3] || []).forEach(function (opt) {
+                var o = document.createElement('option');
+                o.value = opt[0];
+                o.textContent = al(opt[1], opt[2]);
+                sel.appendChild(o);
+            });
+            wrap.appendChild(lab);
+            wrap.appendChild(sel);
+            host.appendChild(wrap);
+        });
+    }
+    function collectPostAttrs() {
+        var host = el('post-attrs');
+        var out = {};
+        if (!host) return out;
+        Array.prototype.forEach.call(host.querySelectorAll('select[data-attr]'), function (sel) {
+            if (sel.value) out[sel.getAttribute('data-attr')] = sel.value;
+        });
+        return out;
+    }
+
     function renderPostCats() {
         var host = el('post-cats');
         host.textContent = '';
@@ -4926,6 +5203,7 @@
             chip.addEventListener('click', function () {
                 state.form.category = item.id;
                 renderPostCats();
+                renderPostAttrs();
             });
             host.appendChild(chip);
         });
@@ -5051,6 +5329,7 @@
                     phone_digits: digits,
                     description: form.desc.value.trim(),
                     show_phone: el('show-phone').checked,
+                    attrs: collectPostAttrs(),
                     photo_url: photoUrl
                 })
             });
@@ -5071,6 +5350,7 @@
             state.form.country = '';
             el('post-country').value = '';
             renderPostCats();
+            renderPostAttrs();
             renderPhotoSlot();
             setStatus('');
             publish.disabled = false;
@@ -5130,6 +5410,7 @@
             state.form.category = cat;
             state.cat = cat;
             renderPostCats();
+            renderPostAttrs();
         }
         setView('post');
         window.scrollTo(0, 0);
@@ -5145,6 +5426,7 @@
             tab.classList.toggle('is-active', target === view || (view === 'detail' && target === 'browse'));
         });
         if (view === 'browse') renderBrowse();
+        if (view === 'post') renderPostAttrs();
         if (view === 'mine') renderMine();
         if (view === 'detail') renderDetail();
         if (view === 'account') renderAccount();
