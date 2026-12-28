@@ -5169,7 +5169,7 @@
             sel.setAttribute('data-attr', def[0]);
             var blank = document.createElement('option');
             blank.value = '';
-            blank.textContent = t('مش مهم');
+            blank.textContent = al('اختار', 'Choose');
             sel.appendChild(blank);
             (def[3] || []).forEach(function (opt) {
                 var o = document.createElement('option');
