@@ -4035,7 +4035,8 @@
         error: '',
         sort: 'new',
         attrs: {},
-        form: { category: '', country: '', photo: null }
+        kind: 'offer',
+        form: { category: '', country: '', photo: null, kind: 'offer' }
     };
 
     var PAGE_LANG = (function () {
@@ -4265,6 +4266,7 @@
                         showPhone: !!row.show_phone,
                         reports: row.report_count || 0,
                         attrs: row.attrs || {},
+                        kind: row.kind || 'offer',
                         createdAt: new Date(row.created_at).getTime(),
                         featuredUntil: row.featured_until ? new Date(row.featured_until).getTime() : 0
                     };
@@ -4387,7 +4389,12 @@
 
         card.appendChild(photo);
         card.appendChild(body);
-        if (listing.sample) {
+        if ((listing.kind || 'offer') === 'wanted') {
+            var wbadge = document.createElement('span');
+            wbadge.className = 'card-badge card-wanted';
+            wbadge.textContent = t('مطلوب');
+            card.appendChild(wbadge);
+        } else if (listing.sample) {
             var badge = document.createElement('span');
             badge.className = 'card-badge';
             badge.textContent = t('إعلان تجريبي');
@@ -4647,6 +4654,22 @@
         if (!bar) return;
         bar.textContent = '';
 
+        var kindWrap = document.createElement('div');
+        kindWrap.className = 'kind-switch';
+        [['offer', 'معروض للبيع'], ['wanted', 'مطلوب']].forEach(function (pair) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = state.kind === pair[0] ? 'kind-btn is-active' : 'kind-btn';
+            btn.textContent = t(pair[1]);
+            btn.addEventListener('click', function () {
+                state.kind = pair[0];
+                state.attrs = {};
+                renderBrowse();
+            });
+            kindWrap.appendChild(btn);
+        });
+        bar.appendChild(kindWrap);
+
         var sortWrap = document.createElement('label');
         sortWrap.className = 'filter-item';
         var sortLab = document.createElement('span');
@@ -4702,6 +4725,7 @@
         var tokens = normAr(state.query.trim()).split(' ').filter(Boolean);
         var defs = attrDefs(state.cat);
         return sortRows(state.listings.filter(function (listing) {
+            if ((listing.kind || 'offer') !== state.kind) return false;
             if (state.cat !== 'all' && listing.category !== state.cat) return false;
             if (state.country !== 'all' && listing.country !== state.country) return false;
             if (state.seller && normalizePhone(listing.phone) !== state.seller) return false;
@@ -4846,7 +4870,12 @@
             wrap.appendChild(img);
         }
 
-        if (listing.sample) {
+        if ((listing.kind || 'offer') === 'wanted') {
+            var wDetail = document.createElement('p');
+            wDetail.className = 'detail-badge detail-wanted';
+            wDetail.textContent = t('مطلوب — حد بيدوّر على الحاجة دي');
+            wrap.appendChild(wDetail);
+        } else if (listing.sample) {
             var detailBadge = document.createElement('p');
             detailBadge.className = 'detail-badge';
             detailBadge.textContent = t('إعلان تجريبي');
@@ -5152,6 +5181,32 @@
         anchorField.parentNode.insertBefore(field, anchorField.nextSibling);
         return inner;
     }
+    function renderPostKind() {
+        var host = el('post-kind');
+        if (host) { host.value = state.form.kind || 'offer'; return; }
+        var cats = el('post-cats');
+        if (!cats) return;
+        var field = document.createElement('div');
+        field.className = 'field';
+        var label = document.createElement('span');
+        label.className = 'label';
+        label.textContent = t('نوع الإعلان');
+        var sel = document.createElement('select');
+        sel.className = 'select';
+        sel.id = 'post-kind';
+        [['offer', 'عندي حاجة أعرضها للبيع'], ['wanted', 'بدوّر على حاجة — مطلوب']].forEach(function (pair) {
+            var opt = document.createElement('option');
+            opt.value = pair[0];
+            opt.textContent = t(pair[1]);
+            if ((state.form.kind || 'offer') === pair[0]) opt.selected = true;
+            sel.appendChild(opt);
+        });
+        sel.addEventListener('change', function () { state.form.kind = sel.value; });
+        field.appendChild(label);
+        field.appendChild(sel);
+        var anchorField = cats.parentNode;
+        anchorField.parentNode.insertBefore(field, anchorField);
+    }
     function renderPostAttrs() {
         var host = postAttrsHost();
         if (!host) return;
@@ -5330,6 +5385,7 @@
                     description: form.desc.value.trim(),
                     show_phone: el('show-phone').checked,
                     attrs: collectPostAttrs(),
+                    kind: state.form.kind || 'offer',
                     photo_url: photoUrl
                 })
             });
@@ -5348,9 +5404,11 @@
             state.form.photo = null;
             state.form.category = '';
             state.form.country = '';
+            state.form.kind = 'offer';
             el('post-country').value = '';
             renderPostCats();
             renderPostAttrs();
+            renderPostKind();
             renderPhotoSlot();
             setStatus('');
             publish.disabled = false;
@@ -5426,7 +5484,7 @@
             tab.classList.toggle('is-active', target === view || (view === 'detail' && target === 'browse'));
         });
         if (view === 'browse') renderBrowse();
-        if (view === 'post') renderPostAttrs();
+        if (view === 'post') { renderPostKind(); renderPostAttrs(); }
         if (view === 'mine') renderMine();
         if (view === 'detail') renderDetail();
         if (view === 'account') renderAccount();
