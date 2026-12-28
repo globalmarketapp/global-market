@@ -125,4 +125,32 @@
   <url><loc>https://globalmarketapp.github.io/global-market/ko-car-buying.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/ko-property-renting.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://globalmarketapp.github.io/global-market/ko-phone-buying.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-mobiles.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-mobiles.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-cars.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-cars.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-electronics.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-electronics.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-clothing.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-clothing.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-gifts.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-gifts.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-furniture.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-furniture.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-appliances.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-appliances.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-property.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-property.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-tools.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-tools.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-sports.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-sports.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-kids.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-kids.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-books.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-books.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-animals.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-animals.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/wanted-services.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://globalmarketapp.github.io/global-market/en-wanted-services.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
